@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MStudio — Des modèles professionnels pour chaque idée.</title>
-  <meta name="description" content="Modèles PowerPoint, Excel, Word et pages de garde modifiables. Boutique numérique MStudio." />
+  <meta name="description" content="Boutique numérique MStudio : modèles PowerPoint, Excel, Word et pages de garde modifiables." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
         <span class="w-9 h-9 rounded-lg bg-[#2563EB] flex items-center justify-center font-extrabold text-base">M</span>
         <div class="leading-tight">
           <div class="font-bold text-base tracking-tight">MStudio</div>
-          <div class="hidden sm:block text-[10px] text-slate-400">Modèles numériques</div>
+          <div class="hidden sm:block text-[10px] text-slate-400">Des modèles professionnels</div>
         </div>
       </a>
 
@@ -71,13 +71,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 space-y-5">
         <span class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-[#2563EB]/20 text-blue-200 border border-[#2563EB]/40">
-          Formats disponibles : PPTX · XLSX · DOCX · PDF
+          PPTX · XLSX · DOCX · PDF
         </span>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
           Des modèles professionnels pour chaque idée.
         </h1>
         <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-          Présentations PowerPoint, tableaux Excel, documents Word et pages de garde prêts à personnaliser. Accès aux fichiers débloqué uniquement après confirmation réelle du paiement.
+          Présentations PowerPoint, tableaux Excel, documents Word et pages de garde prêts à personnaliser. Téléchargement débloqué uniquement après confirmation réelle du paiement.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="#catalogue" class="px-6 py-3 rounded-lg text-sm font-semibold bg-[#2563EB] hover:bg-blue-500 transition">Découvrir les modèles</a>
@@ -88,4 +88,165 @@
       <div class="lg:col-span-6">
         <div class="bg-white text-[#1F2937] rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200">
           <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
-            <span class="font-semibold text
+            <span class="font-semibold text-[#111827]">Aperçu studio MStudio</span>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] font-semibold">4 catégories</span>
+          </div>
+          <div id="hero-showcase" class="grid grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÉGORIES -->
+  <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-6">
+    <div class="mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#111827]">Catégories</h2>
+      <p class="text-sm text-slate-600 mt-1">Sélectionnez un format pour filtrer immédiatement le catalogue.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-pro">
+        <div class="h-36 bg-[#111827] text-white p-5 flex flex-col justify-between">
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#2563EB] self-start">.PPTX</span>
+          <span class="text-xl font-bold">PowerPoint</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">Présentations professionnelles, scolaires, financières et commerciales.</p>
+          <button onclick="selectCategory('PowerPoint');scrollToCatalog()" class="w-full py-2 rounded-lg text-xs font-semibold bg-[#F3F4F6] hover:bg-[#111827] hover:text-white transition">Explorer</button>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-pro">
+        <div class="h-36 bg-[#111827] text-white p-5 flex flex-col justify-between">
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#2563EB] self-start">.XLSX</span>
+          <span class="text-xl font-bold">Excel</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">Comptabilité, gestion, budgets, facturation et tableaux de bord.</p>
+          <button onclick="selectCategory('Excel');scrollToCatalog()" class="w-full py-2 rounded-lg text-xs font-semibold bg-[#F3F4F6] hover:bg-[#111827] hover:text-white transition">Explorer</button>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-pro">
+        <div class="h-36 bg-[#111827] text-white p-5 flex flex-col justify-between">
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#2563EB] self-start">.DOCX</span>
+          <span class="text-xl font-bold">Word</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">CV, lettres, rapports de stage et documents professionnels.</p>
+          <button onclick="selectCategory('Word');scrollToCatalog()" class="w-full py-2 rounded-lg text-xs font-semibold bg-[#F3F4F6] hover:bg-[#111827] hover:text-white transition">Explorer</button>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-pro">
+        <div class="h-36 bg-[#111827] text-white p-5 flex flex-col justify-between">
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#2563EB] self-start">.PDF / .DOCX</span>
+          <span class="text-xl font-bold">Pages de garde</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">Travaux scolaires, universitaires, TFE et rapports.</p>
+          <button onclick="selectCategory('Pages de garde');scrollToCatalog()" class="w-full py-2 rounded-lg text-xs font-semibold bg-[#F3F4F6] hover:bg-[#111827] hover:text-white transition">Explorer</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111827]">Catalogue</h2>
+        <p id="sync-status" class="text-xs text-slate-500 mt-1">Synchronisation Firestore...</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input id="search-input" type="search" oninput="renderCatalog()" placeholder="Recherche instantanée..."
+               class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs w-56 focus:outline-none focus:border-[#2563EB]">
+        <select id="sort-select" onchange="renderCatalog()" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+          <option value="popularity">Popularité</option>
+          <option value="newest">Nouveautés</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2 pb-6 border-b border-slate-200 mb-7">
+      <button data-cat="Tous" onclick="selectCategory('Tous')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-white">Toutes les catégories</button>
+      <button data-cat="PowerPoint" onclick="selectCategory('PowerPoint')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">PowerPoint</button>
+      <button data-cat="Excel" onclick="selectCategory('Excel')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">Excel</button>
+      <button data-cat="Word" onclick="selectCategory('Word')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">Word</button>
+      <button data-cat="Pages de garde" onclick="selectCategory('Pages de garde')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">Pages de garde</button>
+    </div>
+
+    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div class="mt-14">
+      <h3 class="text-xl font-bold text-[#111827] mb-4">Meilleures ventes</h3>
+      <div id="bestsellers-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <div class="mt-14">
+      <h3 class="text-xl font-bold text-[#111827] mb-4">Nouveautés</h3>
+      <div id="newest-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <div id="promotions" class="mt-14">
+      <h3 class="text-xl font-bold text-[#111827] mb-4">Promotions</h3>
+      <div id="promo-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES & FONCTIONNEMENT -->
+  <section id="avantages" class="bg-white border-y border-slate-200 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+      <div>
+        <h2 class="text-2xl font-bold text-[#111827] mb-6">Pourquoi choisir MStudio ?</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Modèles modifiables</h3><p class="text-xs text-slate-600 mt-1">Textes, couleurs et données adaptables.</p></div>
+          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Téléchargement numérique</h3><p class="text-xs text-slate-600 mt-1">Accès débloqué uniquement après confirmation du paiement.</p></div>
+          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Utilisation simple</h3><p class="text-xs text-slate-600 mt-1">Compatible avec vos suites bureautiques.</p></div>
+          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Gain de temps</h3><p class="text-xs text-slate-600 mt-1">Structures prêtes pour vos livrables.</p></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-2xl font-bold text-[#111827] mb-4">Comment ça fonctionne ?</h2>
+          <ol class="space-y-3 text-sm text-slate-700">
+            <li class="p-4 rounded-xl bg-[#F3F4F6] border border-slate-200"><strong>1. Choisir un modèle.</strong> Ajoutez-le au panier après consultation de sa fiche.</li>
+            <li class="p-4 rounded-xl bg-[#F3F4F6] border border-slate-200"><strong>2. Effectuer le paiement.</strong> Enregistrement de la commande en attente de validation serveur.</li>
+            <li class="p-4 rounded-xl bg-[#F3F4F6] border border-slate-200"><strong>3. Télécharger et personnaliser son fichier.</strong> Déblocage dès confirmation réelle.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-[#111827] mb-4">Avis clients</h2>
+          <div id="reviews-box" class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200 text-xs text-slate-600">
+            Aucun avis client vérifié publié pour le moment.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS LÉGALES & PIED DE PAGE -->
+  <section id="legal" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+      <div class="bg-white p-4 rounded-xl border border-slate-200"><strong class="text-[#111827] block mb-1">Mentions légales</strong>MStudio — Renseignez votre numéro BCE/entreprise et adresse en Belgique avant mise en vente.</div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200"><strong class="text-[#111827] block mb-1">CGV</strong>Vente de contenus numériques soumise aux règles UE et Belgique.</div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200"><strong class="text-[#111827] block mb-1">Remboursement</strong>Conditions adaptées aux téléchargements numériques après accord exprès.</div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200"><strong class="text-[#111827] block mb-1">Confidentialité &amp; Contact</strong>Authentification Firebase Auth ; support dédié.</div>
+    </div>
+  </section>
+
+  <footer class="mt-auto bg-[#111827] text-slate-400 text-xs py-6 px-4 text-center">
+    MStudio — Des modèles professionnels pour chaque idée.
+  </footer>
+
+  <!-- MODAL FICHE PRODUIT -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('product-modal')">
+    <div class="bg-white text-[#1F2937] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-start gap-4 mb-4">
+        <div>
+          <span id="pm-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#2563EB]"></span>
+          <h3 id="pm-title" class="text-xl font-bold text-[#111827] mt-1"></h3>
+        </div>
+        <button onclick="closeModal('product-modal')" class="text-slate-500">✕</button>
+      </div>
+      <div id="pm-gallery" class="grid sm:grid-cols-2 gap-2.5 mb-4"></div>
+      <div class="flex flex-wrap gap-2 text-xs mb-
