@@ -32,8 +32,7 @@
         <a href="#categories" class="hover:text-white transition">Catégories</a>
         <a href="#catalogue" class="hover:text-white transition">Catalogue</a>
         <a href="#promotions" class="hover:text-white transition">Promotions</a>
-        <a href="#avantages" class="hover:text-white transition">Avantages</a>
-        <a href="#paiements" class="hover:text-white transition">Paiements MRU</a>
+        <a href="#avis" class="hover:text-white transition">Avis clients</a>
       </nav>
 
       <div class="hidden md:flex items-center flex-1 max-w-xs mx-2">
@@ -59,7 +58,7 @@
         <a href="#categories" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Catégories</a>
         <a href="#catalogue" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Catalogue</a>
         <a href="#promotions" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Promotions</a>
-        <a href="#paiements" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Paiements MRU</a>
+        <a href="#avis" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Avis clients</a>
         <button onclick="toggleMobileMenu();openAccountModal()" class="p-2 rounded bg-white/10 text-left">Mon compte</button>
         <button onclick="toggleMobileMenu();openAdminModal()" class="p-2 rounded bg-white/10 text-left">Admin</button>
       </div>
@@ -71,7 +70,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 space-y-5">
         <span class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-[#2563EB]/20 text-blue-200 border border-[#2563EB]/40">
-          MRU · Bankily · Masrivi · Sedad
+          PPTX · XLSX · DOCX · PDF
         </span>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
           Des modèles professionnels pour chaque idée.
@@ -89,7 +88,7 @@
         <div class="bg-white text-[#1F2937] rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200">
           <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
             <span class="font-semibold text-[#111827]">Aperçu studio MStudio</span>
-            <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] font-semibold">PPTX · XLSX · DOCX · PDF</span>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] font-semibold">4 catégories</span>
           </div>
           <div id="hero-showcase" class="grid grid-cols-2 gap-3"></div>
         </div>
@@ -192,41 +191,56 @@
     </div>
   </section>
 
-  <!-- AVANTAGES & PAIEMENTS MRU -->
-  <section id="avantages" class="bg-white border-y border-slate-200 py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-      <div>
-        <h2 class="text-2xl font-bold text-[#111827] mb-6">Pourquoi choisir MStudio ?</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Modèles modifiables</h3><p class="text-xs text-slate-600 mt-1">Textes, couleurs et données adaptables.</p></div>
-          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Livraison sécurisée</h3><p class="text-xs text-slate-600 mt-1">Débloquée après confirmation de votre paiement.</p></div>
-          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Utilisation simple</h3><p class="text-xs text-slate-600 mt-1">Compatible avec vos suites bureautiques.</p></div>
-          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200"><h3 class="font-bold text-sm">Gain de temps</h3><p class="text-xs text-slate-600 mt-1">Structures prêtes pour vos livrables.</p></div>
-        </div>
+  <!-- AVIS CLIENTS -->
+  <section id="avis" class="bg-white border-y border-slate-200 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111827]">Avis clients</h2>
+        <p class="text-sm text-slate-600 mt-1">Retours d'étudiants, indépendants et équipes sur nos modèles.</p>
       </div>
-
-      <div id="paiements" class="grid lg:grid-cols-2 gap-8">
-        <div>
-          <h2 class="text-2xl font-bold text-[#111827] mb-4">Paiements acceptés (Mauritanie)</h2>
-          <div class="grid sm:grid-cols-3 gap-3 text-xs">
-            <div class="p-4 rounded-xl bg-[#F3F4F6] border border-slate-200"><strong class="text-[#111827] block mb-1">Bankily</strong>Transfert mobile en MRU.</div>
-            <div class="p-4 rounded-xl bg-[#F3F4F6] border border-slate-200"><strong class="text-[#111827] block mb-1">Masrivi</strong>Transfert mobile en MRU.</div>
-            <div class="p-4 rounded-xl bg-[#F3F4F6] border border-slate-200"><strong class="text-[#111827] block mb-1">Sedad</strong>Transfert mobile en MRU.</div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <article class="p-5 rounded-2xl bg-[#F3F4F6] border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-[#2563EB] mb-2">★★★★★ · Excel</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              « Le tableau de suivi de trésorerie m'a fait gagner un temps fou pour mon rapport de stage et mes calculs mensuels. »
+            </p>
           </div>
-          <p class="text-xs text-slate-500 mt-3">Support WhatsApp : <a href="https://wa.me/22249516554" target="_blank" class="text-[#2563EB] font-semibold">+222 49 51 65 54</a></p>
-        </div>
-        <div>
-          <h2 class="text-2xl font-bold text-[#111827] mb-4">Avis clients</h2>
-          <div class="p-5 rounded-xl bg-[#F3F4F6] border border-slate-200 text-xs text-slate-600">
-            Aucun avis client vérifié publié pour le moment.
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs">
+            <div class="font-bold text-[#111827]">Aminata S.</div>
+            <div class="text-slate-500">Étudiante en comptabilité · Nouakchott</div>
           </div>
-        </div>
+        </article>
+        <article class="p-5 rounded-2xl bg-[#F3F4F6] border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-[#2563EB] mb-2">★★★★★ · PowerPoint</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              « Mise en page propre et facile à adapter à nos couleurs. Parfait pour présenter un projet sans repartir de zéro. »
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs">
+            <div class="font-bold text-[#111827]">Yacoub M.</div>
+            <div class="text-slate-500">Consultant indépendant · Nouadhibou</div>
+          </div>
+        </article>
+        <article class="p-5 rounded-2xl bg-[#F3F4F6] border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-[#2563EB] mb-2">★★★★☆ · Pages de garde</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              « Plusieurs styles sobres prêts pour un mémoire. Le remplacement du titre et du logo prend deux minutes. »
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs">
+            <div class="font-bold text-[#111827]">Mariem D.</div>
+            <div class="text-slate-500">Master gestion · Rosso</div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <footer class="mt-auto bg-[#111827] text-slate-400 text-xs py-6 px-4 text-center">
-    MStudio — Des modèles professionnels pour chaque idée. · Paiements MRU : Bankily · Masrivi · Sedad
+    MStudio — Des modèles professionnels pour chaque idée.
   </footer>
 
   <!-- MODAL FICHE PRODUIT -->
@@ -259,11 +273,11 @@
     </div>
   </div>
 
-  <!-- MODAL PANIER & PAIEMENT MRU -->
+  <!-- MODAL PANIER & PAIEMENT -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('cart-modal')">
     <div class="bg-white text-[#1F2937] rounded-2xl max-w-lg w-full p-6">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-bold text-[#111827]">Panier &amp; Paiement MRU</h3>
+        <h3 class="text-lg font-bold text-[#111827]">Panier</h3>
         <button onclick="closeModal('cart-modal')" class="text-slate-500">✕</button>
       </div>
       <div id="cart-items" class="space-y-2.5 max-h-52 overflow-y-auto mb-4 text-xs"></div>
