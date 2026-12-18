@@ -7,85 +7,130 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --stone: #e9e5df;
-      --stone-card: #f4f1ec;
-      --ink: #141413;
-      --obsidian: #0d0e11;
-      --line: rgba(20, 20, 19, 0.14);
+      --bg: #e8e4dc;
+      --card: #f5f2ec;
+      --ink: #121316;
+      --obsidian: #0b0c10;
+      --line: rgba(18, 19, 22, 0.12);
     }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--stone);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
       color: var(--ink);
       min-height: 100vh;
     }
-    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; }
-    .editorial-card {
-      background: var(--stone-card);
+    .studio-card {
+      background: var(--card);
       border: 1px solid var(--line);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 30px -24px rgba(11, 12, 16, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .editorial-card:hover {
+    .studio-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 22px 45px -24px rgba(13, 14, 17, 0.45);
+      border-color: rgba(18, 19, 22, 0.28);
+      box-shadow: 0 24px 48px -26px rgba(11, 12, 16, 0.55);
     }
-    .pill-dark {
-      background: var(--obsidian);
-      color: #f4f1ec;
+    .device-laptop {
+      background: #0b0c10;
+      border-radius: 18px 18px 6px 6px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 30px 60px -25px rgba(11, 12, 16, 0.65);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .device-base {
+      height: 10px;
+      background: linear-gradient(90deg, #c9c5bd, #ece9e2, #c9c5bd);
+      border-radius: 0 0 12px 12px;
+      margin: 0 -18px;
+      box-shadow: 0 8px 18px -8px rgba(11, 12, 16, 0.5);
+    }
+    .device-tablet {
+      background: #0b0c10;
+      border-radius: 14px;
+      padding: 7px;
+      box-shadow: 0 24px 45px -20px rgba(11, 12, 16, 0.7);
+      border: 1px solid rgba(255,255,255,0.14);
     }
   </style>
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-[#e9e5df]/90 backdrop-blur-md border-b border-black/10">
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 bg-[#e8e4dc]/85 backdrop-blur-md border-b border-black/10">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5">
-        <span class="pill-dark text-[11px] font-mono-num px-2.5 py-1 rounded-full tracking-wider uppercase">Dark Mode</span>
-        <span class="font-serif-editorial text-2xl font-bold tracking-tight">M-Studio</span>
+        <span class="bg-[#0b0c10] text-[#f5f2ec] text-[10px] font-mono-num uppercase tracking-widest px-2.5 py-1 rounded-full">Dark Mode</span>
+        <span class="font-editorial text-2xl font-bold tracking-tight">M-Studio</span>
       </a>
-      <div class="flex items-center gap-2.5">
-        <button onclick="openAdminAuth()" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-black/20 hover:bg-black hover:text-white transition">
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminAuth()" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-black/20 hover:bg-[#0b0c10] hover:text-white transition">
           Admin
         </button>
-        <a href="https://wa.me/22249516554" target="_blank" class="pill-dark px-4 py-1.5 rounded-full text-xs font-medium hover:opacity-90 transition">
+        <a href="https://wa.me/22249516554" target="_blank" class="px-4 py-1.5 rounded-full text-xs font-medium bg-[#0b0c10] text-white hover:opacity-90 transition">
           WhatsApp
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO ÉDITORIAL -->
-  <section class="max-w-6xl mx-auto px-5 pt-14 pb-12 text-center">
-    <div class="inline-flex items-center gap-2 pill-dark text-[11px] font-mono-num px-3.5 py-1 rounded-full mb-5">
-      <span>2026 Edition</span>
-      <span>·</span>
-      <span>Bankily · Sedad · Masrivi</span>
+  <!-- HERO STUDIO MULTI-ÉCRANS -->
+  <section class="max-w-6xl mx-auto px-5 pt-12 pb-16 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5">
+      <div class="inline-flex items-center gap-2 bg-[#0b0c10] text-white text-[11px] font-mono-num px-3 py-1 rounded-full mb-5">
+        <span>2026</span>
+        <span class="text-neutral-400">·</span>
+        <span>Bankily · Sedad · Masrivi</span>
+      </div>
+      <h1 class="font-editorial text-5xl sm:text-6xl font-bold leading-[0.96] tracking-tight text-[#121316]">
+        All-in-One <span class="italic font-semibold">Templates</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
+        Modèles PowerPoint, Excel, Word et pages de garde conçus avec une direction artistique soignée. Livraison rapide après validation WhatsApp.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#catalogue" class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#0b0c10] text-white hover:opacity-90 transition">
+          Explorer le catalogue
+        </a>
+        <span class="text-xs font-mono-num text-neutral-500">100% modifiable</span>
+      </div>
     </div>
-    <h1 class="font-serif-editorial text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.98] text-[#111]">
-      All-in-One <span class="italic font-semibold">Templates</span>
-    </h1>
-    <p class="max-w-xl mx-auto mt-4 text-sm sm:text-base text-neutral-600">
-      Présentations PowerPoint, tableaux Excel, documents Word et pages de garde prêts à l'emploi.
-    </p>
+
+    <div class="lg:col-span-7 relative">
+      <div class="device-laptop">
+        <div id="hero-laptop-screen" class="aspect-[16/10] w-full rounded-lg overflow-hidden bg-[#13151c] flex items-center justify-center text-white">
+          <div class="text-center p-6">
+            <p class="text-[11px] font-mono-num uppercase tracking-widest text-neutral-400">M-Studio Showcase</p>
+            <p class="font-editorial text-3xl mt-1">Aperçu dynamique du catalogue</p>
+          </div>
+        </div>
+        <div class="device-base"></div>
+      </div>
+
+      <div class="hidden sm:block device-tablet w-44 absolute -bottom-5 -left-4">
+        <div id="hero-tablet-screen" class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#181b24] flex items-center justify-center text-white">
+          <span class="font-mono-num text-[10px] text-neutral-300">Mobile &amp; Tablette</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CATALOGUE -->
   <section id="catalogue" class="max-w-6xl mx-auto px-5 pb-20">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-black/15">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-7 border-b border-black/15">
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="filterCategory('Tous')" data-filter="Tous" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#0d0e11] text-white">Tous</button>
+        <button onclick="filterCategory('Tous')" data-filter="Tous" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#0b0c10] text-white">Tous</button>
         <button onclick="filterCategory('PowerPoint')" data-filter="PowerPoint" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">PowerPoint</button>
         <button onclick="filterCategory('Excel')" data-filter="Excel" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">Excel</button>
         <button onclick="filterCategory('Pages de garde')" data-filter="Pages de garde" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">Pages de garde</button>
         <button onclick="filterCategory('Word')" data-filter="Word" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">Word</button>
       </div>
       <div class="flex items-center gap-3">
-        <input type="text" id="search-input" oninput="renderProducts()" placeholder="Rechercher..."
-               class="bg-[#f4f1ec] border border-black/15 rounded-full px-4 py-1.5 text-xs text-neutral-900 focus:outline-none focus:border-black">
+        <input type="text" id="search-input" oninput="renderProducts()" placeholder="Rechercher un modèle..."
+               class="bg-[#f5f2ec] border border-black/15 rounded-full px-4 py-1.5 text-xs text-neutral-900 focus:outline-none focus:border-black">
         <span id="results-count" class="text-xs font-mono-num text-neutral-500"></span>
       </div>
     </div>
@@ -93,25 +138,25 @@
     <p id="sync-status" class="text-xs font-mono-num text-neutral-500 mb-5">Connexion au catalogue...</p>
 
     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    <div id="empty-state" class="hidden text-center py-16 editorial-card rounded-3xl">
-      <p class="font-serif-editorial text-2xl">Aucun modèle disponible</p>
+    <div id="empty-state" class="hidden text-center py-16 studio-card rounded-3xl">
+      <p class="font-editorial text-3xl">Aucun modèle disponible</p>
     </div>
   </section>
 
   <!-- MODAL APERÇU -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
-    <div class="bg-[#0d0e11] text-white border border-white/15 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
-      <div id="pm-visual" class="w-full h-60 bg-[#16181f] flex items-center justify-center overflow-hidden"></div>
+    <div class="bg-[#0b0c10] text-white border border-white/15 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
+      <div id="pm-visual" class="w-full aspect-[16/10] bg-[#14161d] overflow-hidden"></div>
       <div class="p-6">
         <div class="flex items-center justify-between gap-3 mb-2">
           <span id="pm-cat" class="text-[11px] font-mono-num uppercase px-2.5 py-1 rounded-full bg-white/10 text-neutral-200"></span>
           <span id="pm-price" class="text-xl font-bold font-mono-num text-white"></span>
         </div>
-        <h3 id="pm-title" class="font-serif-editorial text-3xl font-bold mb-1"></h3>
+        <h3 id="pm-title" class="font-editorial text-3xl font-bold mb-1"></h3>
         <p id="pm-specs" class="text-xs font-mono-num text-neutral-400 mb-3"></p>
         <p id="pm-desc" class="text-sm text-neutral-300 leading-relaxed mb-6 whitespace-pre-line"></p>
         <div class="flex gap-3">
-          <a id="pm-whatsapp" href="#" target="_blank" class="flex-1 bg-white text-[#0d0e11] py-2.5 rounded-full text-sm font-semibold text-center hover:bg-neutral-200 transition">
+          <a id="pm-whatsapp" href="#" target="_blank" class="flex-1 bg-white text-[#0b0c10] py-2.5 rounded-full text-sm font-semibold text-center hover:bg-neutral-200 transition">
             Commander via WhatsApp
           </a>
           <button onclick="closeProductModal()" class="px-5 py-2.5 rounded-full text-sm border border-white/20 hover:bg-white/10 transition">
@@ -124,7 +169,7 @@
 
   <!-- MODAL ADMIN -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAdmin()">
-    <div class="bg-[#0d0e11] text-white border border-white/15 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+    <div class="bg-[#0b0c10] text-white border border-white/15 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
         <div>
           <h3 class="text-base font-bold">Administration M-Studio</h3>
@@ -136,23 +181,23 @@
         </div>
       </div>
 
-      <div id="admin-auth-box" class="mb-6 bg-[#14161c] p-5 rounded-2xl border border-white/10">
+      <div id="admin-auth-box" class="mb-6 bg-[#14161d] p-5 rounded-2xl border border-white/10">
         <form id="admin-login-form" class="space-y-3">
-          <input id="admin-email" type="email" required placeholder="E-mail admin" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm">
-          <input id="admin-password" type="password" required placeholder="Mot de passe" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm">
-          <button type="submit" class="w-full bg-white text-[#0d0e11] py-2.5 rounded-full text-sm font-semibold">Se connecter</button>
+          <input id="admin-email" type="email" required placeholder="E-mail admin" class="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm">
+          <input id="admin-password" type="password" required placeholder="Mot de passe" class="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm">
+          <button type="submit" class="w-full bg-white text-[#0b0c10] py-2.5 rounded-full text-sm font-semibold">Se connecter</button>
         </form>
       </div>
 
-      <form id="product-form" class="hidden space-y-3.5 mb-8 bg-[#14161c] p-5 rounded-2xl border border-white/10">
+      <form id="product-form" class="hidden space-y-3.5 mb-8 bg-[#14161d] p-5 rounded-2xl border border-white/10">
         <div class="flex items-center justify-between">
           <h4 id="form-heading" class="text-xs font-mono-num uppercase text-neutral-300">Nouveau modèle</h4>
           <button type="button" id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs text-neutral-400 hover:text-white">Annuler</button>
         </div>
         <input type="hidden" id="edit-id" value="">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input type="text" id="p-title" required placeholder="Titre *" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
-          <select id="p-category" required class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <input type="text" id="p-title" required placeholder="Titre *" class="bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <select id="p-category" required class="bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm">
             <option value="PowerPoint">PowerPoint</option>
             <option value="Excel">Excel</option>
             <option value="Pages de garde">Pages de garde</option>
@@ -160,18 +205,18 @@
           </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input type="text" id="p-price" required placeholder="Prix (ex: 200 MRU) *" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
-          <select id="p-badge" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <input type="text" id="p-price" required placeholder="Prix (ex: 200 MRU) *" class="bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <select id="p-badge" class="bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm">
             <option value="">Aucun badge</option>
             <option value="2026">2026</option>
             <option value="Populaire">Populaire</option>
             <option value="Nouveau">Nouveau</option>
           </select>
-          <input type="text" id="p-specs" placeholder="Spécifications" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <input type="text" id="p-specs" placeholder="Spécifications" class="bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm">
         </div>
-        <input type="url" id="p-image" placeholder="Lien direct image (https://... .jpg/.png/.webp)" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
-        <textarea id="p-desc" rows="2" required placeholder="Description *" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm"></textarea>
-        <button type="submit" id="save-btn" class="w-full bg-white text-[#0d0e11] py-2.5 rounded-full text-sm font-semibold">Publier le modèle</button>
+        <input type="url" id="p-image" placeholder="Lien image direct (https://... .jpg/.png/.webp)" class="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm">
+        <textarea id="p-desc" rows="2" required placeholder="Description *" class="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2 text-sm"></textarea>
+        <button type="submit" id="save-btn" class="w-full bg-white text-[#0b0c10] py-2.5 rounded-full text-sm font-semibold">Publier le modèle</button>
       </form>
 
       <div id="admin-catalog-box" class="hidden">
@@ -185,7 +230,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
-      query, orderBy, onSnapshot, serverTimestamp
+      onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
@@ -209,6 +254,10 @@
     let products = [];
     let currentCategory = "Tous";
 
+    function escapeAttr(val = "") {
+      return String(val).replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
     function normalizeImageUrl(url = "") {
       const clean = url.trim();
       if (!clean) return "";
@@ -217,25 +266,48 @@
       return clean;
     }
 
-    function fallbackVisualHtml(p, tall = false) {
-      return `
-        <div class="w-full ${tall ? "h-full" : "h-52"} bg-[#0d0e11] text-white flex flex-col items-center justify-center p-5 relative">
-          ${p.badge ? `<span class="absolute top-3 left-3 bg-white text-[#0d0e11] text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-full">${p.badge}</span>` : ""}
-          <span class="text-[11px] font-mono-num uppercase tracking-widest text-neutral-400 mb-1">${p.category || "Modèle"}</span>
-          <span class="font-serif-editorial text-4xl font-bold">${(p.category || "M").slice(0, 1)}</span>
-        </div>
-      `;
+    function renderHeroShowcase() {
+      const featured = products.find(p => normalizeImageUrl(p.image)) || products[0];
+      const laptop = document.getElementById("hero-laptop-screen");
+      const tablet = document.getElementById("hero-tablet-screen");
+      if (!featured) return;
+
+      const img = normalizeImageUrl(featured.image);
+      if (img) {
+        laptop.innerHTML = `<img src="${escapeAttr(img)}" alt="${escapeAttr(featured.title)}" class="w-full h-full object-cover" onerror="this.remove()">`;
+        tablet.innerHTML = `<img src="${escapeAttr(img)}" alt="${escapeAttr(featured.title)}" class="w-full h-full object-cover" onerror="this.remove()">`;
+      } else {
+        laptop.innerHTML = `
+          <div class="text-center p-6">
+            <p class="text-[11px] font-mono-num uppercase tracking-widest text-neutral-400">${escapeAttr(featured.category)}</p>
+            <p class="font-editorial text-4xl mt-1">${escapeAttr(featured.title)}</p>
+          </div>
+        `;
+      }
     }
 
-    function cardImageHtml(p) {
-      const imgUrl = normalizeImageUrl(p.image);
-      if (!imgUrl) return fallbackVisualHtml(p, false);
+    function cardMediaHtml(p) {
+      const img = normalizeImageUrl(p.image);
+      const badge = p.badge
+        ? `<span class="absolute top-3 left-3 z-10 bg-white text-[#0b0c10] text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-full shadow">${escapeAttr(p.badge)}</span>`
+        : "";
+
+      if (!img) {
+        return `
+          <div class="relative aspect-[16/10] w-full bg-[#0b0c10] text-white flex flex-col items-center justify-center p-5">
+            ${badge}
+            <span class="text-[10px] font-mono-num uppercase tracking-widest text-neutral-400">${escapeAttr(p.category)}</span>
+            <span class="font-editorial text-4xl font-bold mt-1">${escapeAttr((p.category || "M").slice(0, 1))}</span>
+          </div>
+        `;
+      }
+
       return `
-        <div class="relative w-full h-52 bg-[#0d0e11] overflow-hidden">
-          ${p.badge ? `<span class="absolute top-3 left-3 z-10 bg-white text-[#0d0e11] text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-full">${p.badge}</span>` : ""}
-          <img src="${imgUrl}" alt="${p.title}" loading="lazy"
-               class="w-full h-full object-cover"
-               onerror="this.parentElement.innerHTML = \`${fallbackVisualHtml(p, false).replace(/`/g, "")}\`">
+        <div class="relative aspect-[16/10] w-full bg-[#0b0c10] overflow-hidden">
+          ${badge}
+          <img src="${escapeAttr(img)}" alt="${escapeAttr(p.title)}" loading="lazy"
+               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+               onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full flex items-center justify-center text-xs font-mono-num text-neutral-400&quot;>Aperçu indisponible</div>'">
         </div>
       `;
     }
@@ -250,7 +322,7 @@
       document.querySelectorAll(".filter-pill").forEach(btn => {
         const active = btn.dataset.filter === cat;
         btn.className = active
-          ? "filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#0d0e11] text-white"
+          ? "filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#0b0c10] text-white"
           : "filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700";
       });
       renderProducts();
@@ -276,20 +348,20 @@
       empty.classList.add("hidden");
 
       grid.innerHTML = filtered.map(p => `
-        <article class="editorial-card rounded-3xl overflow-hidden flex flex-col justify-between">
+        <article class="studio-card group rounded-3xl overflow-hidden flex flex-col justify-between">
           <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
-            ${cardImageHtml(p)}
+            ${cardMediaHtml(p)}
             <div class="p-5">
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-mono-num uppercase text-neutral-500">${p.category}</span>
-                <span class="text-sm font-bold font-mono-num">${p.price}</span>
+                <span class="text-[11px] font-mono-num uppercase text-neutral-500">${escapeAttr(p.category)}</span>
+                <span class="text-sm font-bold font-mono-num">${escapeAttr(p.price)}</span>
               </div>
-              <h3 class="font-serif-editorial text-2xl font-bold leading-snug mb-1">${p.title}</h3>
-              <p class="text-xs text-neutral-600 line-clamp-2">${p.description || ""}</p>
+              <h3 class="font-editorial text-2xl font-bold leading-snug mb-1">${escapeAttr(p.title)}</h3>
+              <p class="text-xs text-neutral-600 line-clamp-2">${escapeAttr(p.description || "")}</p>
             </div>
           </div>
           <div class="px-5 pb-5">
-            <a href="${getWhatsAppLink(p)}" target="_blank" class="block w-full pill-dark py-2.5 rounded-full text-xs font-medium text-center hover:opacity-90 transition">
+            <a href="${getWhatsAppLink(p)}" target="_blank" class="block w-full bg-[#0b0c10] text-white py-2.5 rounded-full text-xs font-medium text-center hover:opacity-90 transition">
               Commander
             </a>
           </div>
@@ -301,10 +373,10 @@
       const list = document.getElementById("admin-products-list");
       document.getElementById("admin-count").textContent = products.length;
       list.innerHTML = products.map(p => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#14161c] border border-white/10 text-xs">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#14161d] border border-white/10 text-xs">
           <div>
-            <p class="font-semibold text-white">${p.title}</p>
-            <p class="text-neutral-400">${p.category} · ${p.price}</p>
+            <p class="font-semibold text-white">${escapeAttr(p.title)}</p>
+            <p class="text-neutral-400">${escapeAttr(p.category)} · ${escapeAttr(p.price)}</p>
           </div>
           <div class="flex gap-2">
             <button onclick="modifierProduit('${p.id}')" class="px-2.5 py-1 rounded bg-white/10">Modifier</button>
@@ -317,10 +389,10 @@
     window.openProductModal = function(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      const imgUrl = normalizeImageUrl(p.image);
-      document.getElementById("pm-visual").innerHTML = imgUrl
-        ? `<img src="${imgUrl}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = \`${fallbackVisualHtml(p, true).replace(/`/g, "")}\`">`
-        : fallbackVisualHtml(p, true);
+      const img = normalizeImageUrl(p.image);
+      document.getElementById("pm-visual").innerHTML = img
+        ? `<img src="${escapeAttr(img)}" alt="${escapeAttr(p.title)}" class="w-full h-full object-cover" onerror="this.remove()">`
+        : `<div class="w-full h-full flex items-center justify-center font-editorial text-4xl text-neutral-500">${escapeAttr(p.category)}</div>`;
       document.getElementById("pm-cat").textContent = p.category;
       document.getElementById("pm-price").textContent = p.price;
       document.getElementById("pm-title").textContent = p.title;
@@ -419,6 +491,7 @@
     onSnapshot(collection(db, "products"), (snapshot) => {
       products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       products.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      renderHeroShowcase();
       renderProducts();
       renderAdminList();
       document.getElementById("sync-status").textContent = "Synchronisé en temps réel.";
