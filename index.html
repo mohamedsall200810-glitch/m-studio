@@ -3,113 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M-Studio — Modèles numériques professionnels</title>
-  <meta name="description" content="Modèles PowerPoint, Excel, Word et pages de garde prêts à l'emploi. Paiement Bankily, Sedad et Masrivi. Livraison instantanée via WhatsApp." />
+  <title>M-Studio — Modèles numériques</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05070c;
-      --surface: #0b0f19;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-hover: rgba(96, 165, 250, 0.45);
+      --stone: #e9e5df;
+      --stone-card: #f4f1ec;
+      --ink: #141413;
+      --obsidian: #0d0e11;
+      --line: rgba(20, 20, 19, 0.14);
     }
-    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: #e2e8f0;
-      -webkit-font-smoothing: antialiased;
-      background-image:
-        radial-gradient(ellipse 70% 45% at 50% -12%, rgba(59, 130, 246, 0.14), transparent),
-        radial-gradient(ellipse 40% 30% at 85% 20%, rgba(99, 102, 241, 0.08), transparent);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--stone);
+      color: var(--ink);
       min-height: 100vh;
     }
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; }
-    .hairline { border-color: var(--border); }
-    .surface { background-color: var(--surface); border: 1px solid var(--border); }
-    .product-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(11, 15, 25, 0.9) 100%);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    .editorial-card {
+      background: var(--stone-card);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .product-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.12);
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 45px -24px rgba(13, 14, 17, 0.45);
     }
-    .btn-accent {
-      background-color: #2563eb;
-      color: #fff;
-      transition: background-color 0.18s ease, transform 0.18s ease;
+    .pill-dark {
+      background: var(--obsidian);
+      color: #f4f1ec;
     }
-    .btn-accent:hover { background-color: #3b82f6; }
-    .btn-ghost {
-      background-color: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-    .btn-ghost:hover { background-color: rgba(255,255,255,0.06); color: #fff; }
   </style>
 </head>
 <body>
-  <header class="sticky top-0 z-40 border-b hairline bg-[#05070c]/80 backdrop-blur-xl">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#e9e5df]/90 backdrop-blur-md border-b border-black/10">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white">M</div>
-        <span class="font-bold text-[15px] tracking-tight text-white">M-Studio</span>
+        <span class="pill-dark text-[11px] font-mono-num px-2.5 py-1 rounded-full tracking-wider uppercase">Dark Mode</span>
+        <span class="font-serif-editorial text-2xl font-bold tracking-tight">M-Studio</span>
       </a>
       <div class="flex items-center gap-2.5">
-        <button onclick="openAdminAuth()" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium">Admin</button>
-        <a href="https://wa.me/22249516554" target="_blank" class="btn-accent px-3.5 py-1.5 rounded-lg text-xs font-medium">Contact</a>
+        <button onclick="openAdminAuth()" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-black/20 hover:bg-black hover:text-white transition">
+          Admin
+        </button>
+        <a href="https://wa.me/22249516554" target="_blank" class="pill-dark px-4 py-1.5 rounded-full text-xs font-medium hover:opacity-90 transition">
+          WhatsApp
+        </a>
       </div>
     </div>
   </header>
 
-  <section id="catalogue" class="max-w-6xl mx-auto px-5 py-14">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-      <div>
-        <p class="text-xs font-mono-num uppercase tracking-widest text-blue-400 mb-2">Catalogue</p>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white">Modèles numériques</h1>
-        <p id="sync-status" class="text-xs text-slate-500 mt-1.5">Connexion au catalogue en cours...</p>
+  <!-- HERO ÉDITORIAL -->
+  <section class="max-w-6xl mx-auto px-5 pt-14 pb-12 text-center">
+    <div class="inline-flex items-center gap-2 pill-dark text-[11px] font-mono-num px-3.5 py-1 rounded-full mb-5">
+      <span>2026 Edition</span>
+      <span>·</span>
+      <span>Bankily · Sedad · Masrivi</span>
+    </div>
+    <h1 class="font-serif-editorial text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.98] text-[#111]">
+      All-in-One <span class="italic font-semibold">Templates</span>
+    </h1>
+    <p class="max-w-xl mx-auto mt-4 text-sm sm:text-base text-neutral-600">
+      Présentations PowerPoint, tableaux Excel, documents Word et pages de garde prêts à l'emploi.
+    </p>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="catalogue" class="max-w-6xl mx-auto px-5 pb-20">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-black/15">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="filterCategory('Tous')" data-filter="Tous" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#0d0e11] text-white">Tous</button>
+        <button onclick="filterCategory('PowerPoint')" data-filter="PowerPoint" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">PowerPoint</button>
+        <button onclick="filterCategory('Excel')" data-filter="Excel" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">Excel</button>
+        <button onclick="filterCategory('Pages de garde')" data-filter="Pages de garde" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">Pages de garde</button>
+        <button onclick="filterCategory('Word')" data-filter="Word" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700">Word</button>
       </div>
-      <input type="text" id="search-input" oninput="renderProducts()" placeholder="Rechercher un fichier..."
-             class="w-full md:w-72 bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+      <div class="flex items-center gap-3">
+        <input type="text" id="search-input" oninput="renderProducts()" placeholder="Rechercher..."
+               class="bg-[#f4f1ec] border border-black/15 rounded-full px-4 py-1.5 text-xs text-neutral-900 focus:outline-none focus:border-black">
+        <span id="results-count" class="text-xs font-mono-num text-neutral-500"></span>
+      </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2 pb-6 mb-8 border-b hairline">
-      <button onclick="filterCategory('Tous')" data-filter="Tous" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white">Tous</button>
-      <button onclick="filterCategory('PowerPoint')" data-filter="PowerPoint" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border hairline text-slate-400">PowerPoint</button>
-      <button onclick="filterCategory('Excel')" data-filter="Excel" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border hairline text-slate-400">Excel</button>
-      <button onclick="filterCategory('Pages de garde')" data-filter="Pages de garde" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border hairline text-slate-400">Pages de garde</button>
-      <button onclick="filterCategory('Word')" data-filter="Word" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border hairline text-slate-400">Word</button>
-      <span id="results-count" class="ml-auto text-xs font-mono-num text-slate-500"></span>
-    </div>
+    <p id="sync-status" class="text-xs font-mono-num text-neutral-500 mb-5">Connexion au catalogue...</p>
 
-    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    <div id="empty-state" class="hidden text-center py-16 surface rounded-2xl">
-      <p class="text-sm font-medium text-slate-300">Aucun modèle disponible</p>
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="empty-state" class="hidden text-center py-16 editorial-card rounded-3xl">
+      <p class="font-serif-editorial text-2xl">Aucun modèle disponible</p>
     </div>
   </section>
 
   <!-- MODAL APERÇU -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
-    <div class="surface rounded-2xl w-full max-w-lg overflow-hidden">
-      <div id="pm-visual"></div>
+    <div class="bg-[#0d0e11] text-white border border-white/15 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
+      <div id="pm-visual" class="w-full h-60 bg-[#16181f] flex items-center justify-center overflow-hidden"></div>
       <div class="p-6">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <span id="pm-cat" class="text-xs px-2 py-0.5 rounded border hairline text-blue-300"></span>
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <span id="pm-cat" class="text-[11px] font-mono-num uppercase px-2.5 py-1 rounded-full bg-white/10 text-neutral-200"></span>
           <span id="pm-price" class="text-xl font-bold font-mono-num text-white"></span>
         </div>
-        <h3 id="pm-title" class="text-lg font-bold text-white mb-1"></h3>
-        <p id="pm-specs" class="text-xs font-mono-num text-blue-400 mb-3"></p>
-        <p id="pm-desc" class="text-sm text-slate-400 mb-6"></p>
-        <div class="flex gap-2.5">
-          <a id="pm-whatsapp" href="#" target="_blank" class="flex-1 btn-accent py-2.5 rounded-lg text-sm font-medium text-center">Commander via WhatsApp</a>
-          <button onclick="closeProductModal()" class="btn-ghost px-4 py-2.5 rounded-lg text-sm font-medium">Fermer</button>
+        <h3 id="pm-title" class="font-serif-editorial text-3xl font-bold mb-1"></h3>
+        <p id="pm-specs" class="text-xs font-mono-num text-neutral-400 mb-3"></p>
+        <p id="pm-desc" class="text-sm text-neutral-300 leading-relaxed mb-6 whitespace-pre-line"></p>
+        <div class="flex gap-3">
+          <a id="pm-whatsapp" href="#" target="_blank" class="flex-1 bg-white text-[#0d0e11] py-2.5 rounded-full text-sm font-semibold text-center hover:bg-neutral-200 transition">
+            Commander via WhatsApp
+          </a>
+          <button onclick="closeProductModal()" class="px-5 py-2.5 rounded-full text-sm border border-white/20 hover:bg-white/10 transition">
+            Fermer
+          </button>
         </div>
       </div>
     </div>
@@ -117,61 +124,58 @@
 
   <!-- MODAL ADMIN -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAdmin()">
-    <div class="surface rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
-      <div class="flex items-center justify-between pb-4 mb-5 border-b hairline">
+    <div class="bg-[#0d0e11] text-white border border-white/15 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
         <div>
-          <h3 class="text-base font-bold text-white">Administration M-Studio</h3>
-          <p id="admin-user-label" class="text-xs text-slate-500">Connexion Firebase requise.</p>
+          <h3 class="text-base font-bold">Administration M-Studio</h3>
+          <p id="admin-user-label" class="text-xs text-neutral-400">Connexion Firebase requise.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="admin-logout-btn" type="button" class="hidden btn-ghost px-3 py-1 rounded-lg text-xs">Déconnexion</button>
-          <button onclick="closeAdmin()" class="text-slate-400 hover:text-white px-2 py-1">✕</button>
+          <button id="admin-logout-btn" type="button" class="hidden px-3 py-1 rounded-full text-xs border border-white/20">Déconnexion</button>
+          <button onclick="closeAdmin()" class="text-neutral-400 hover:text-white px-2 py-1">✕</button>
         </div>
       </div>
 
-      <div id="admin-auth-box" class="mb-6 bg-[#05070c] p-5 rounded-xl border hairline">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-3">Connexion Admin</h4>
+      <div id="admin-auth-box" class="mb-6 bg-[#14161c] p-5 rounded-2xl border border-white/10">
         <form id="admin-login-form" class="space-y-3">
-          <input id="admin-email" type="email" required placeholder="E-mail admin"
-                 class="w-full bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-          <input id="admin-password" type="password" required placeholder="Mot de passe"
-                 class="w-full bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-          <button type="submit" class="w-full btn-accent py-2.5 rounded-lg text-sm font-medium">Se connecter</button>
+          <input id="admin-email" type="email" required placeholder="E-mail admin" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm">
+          <input id="admin-password" type="password" required placeholder="Mot de passe" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm">
+          <button type="submit" class="w-full bg-white text-[#0d0e11] py-2.5 rounded-full text-sm font-semibold">Se connecter</button>
         </form>
       </div>
 
-      <form id="product-form" class="hidden space-y-4 mb-8 bg-[#05070c] p-5 rounded-xl border hairline">
+      <form id="product-form" class="hidden space-y-3.5 mb-8 bg-[#14161c] p-5 rounded-2xl border border-white/10">
         <div class="flex items-center justify-between">
-          <h4 id="form-heading" class="text-xs font-semibold uppercase tracking-wider text-blue-400">Nouveau modèle</h4>
-          <button type="button" id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs text-slate-400 hover:text-white">Annuler</button>
+          <h4 id="form-heading" class="text-xs font-mono-num uppercase text-neutral-300">Nouveau modèle</h4>
+          <button type="button" id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs text-neutral-400 hover:text-white">Annuler</button>
         </div>
         <input type="hidden" id="edit-id" value="">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <input type="text" id="p-title" required placeholder="Titre *" class="bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white">
-          <select id="p-category" required class="bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="p-title" required placeholder="Titre *" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <select id="p-category" required class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
             <option value="PowerPoint">PowerPoint</option>
             <option value="Excel">Excel</option>
             <option value="Pages de garde">Pages de garde</option>
             <option value="Word">Word</option>
           </select>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <input type="text" id="p-price" required placeholder="Prix (ex: 200 MRU) *" class="bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white">
-          <select id="p-badge" class="bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="p-price" required placeholder="Prix (ex: 200 MRU) *" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
+          <select id="p-badge" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
             <option value="">Aucun badge</option>
+            <option value="2026">2026</option>
             <option value="Populaire">Populaire</option>
             <option value="Nouveau">Nouveau</option>
-            <option value="Promo">Promo</option>
           </select>
-          <input type="text" id="p-specs" placeholder="Spécifications" class="bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white">
+          <input type="text" id="p-specs" placeholder="Spécifications" class="bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
         </div>
-        <input type="url" id="p-image" placeholder="URL de l'image (optionnel)" class="w-full bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white">
-        <textarea id="p-desc" rows="2" required placeholder="Description *" class="w-full bg-[#0b0f19] border hairline rounded-lg px-3 py-2 text-sm text-white"></textarea>
-        <button type="submit" id="save-btn" class="w-full btn-accent py-2.5 rounded-lg text-sm font-medium">Publier le modèle</button>
+        <input type="url" id="p-image" placeholder="Lien direct image (https://... .jpg/.png/.webp)" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm">
+        <textarea id="p-desc" rows="2" required placeholder="Description *" class="w-full bg-[#0d0e11] border border-white/15 rounded-xl px-3 py-2 text-sm"></textarea>
+        <button type="submit" id="save-btn" class="w-full bg-white text-[#0d0e11] py-2.5 rounded-full text-sm font-semibold">Publier le modèle</button>
       </form>
 
       <div id="admin-catalog-box" class="hidden">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Catalogue actif (<span id="admin-count">0</span>)</h4>
+        <h4 class="text-xs font-mono-num uppercase text-neutral-400 mb-3">Catalogue actif (<span id="admin-count">0</span>)</h4>
         <div id="admin-products-list" class="space-y-2"></div>
       </div>
     </div>
@@ -205,8 +209,39 @@
     let products = [];
     let currentCategory = "Tous";
 
+    function normalizeImageUrl(url = "") {
+      const clean = url.trim();
+      if (!clean) return "";
+      const driveMatch = clean.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch) return `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+      return clean;
+    }
+
+    function fallbackVisualHtml(p, tall = false) {
+      return `
+        <div class="w-full ${tall ? "h-full" : "h-52"} bg-[#0d0e11] text-white flex flex-col items-center justify-center p-5 relative">
+          ${p.badge ? `<span class="absolute top-3 left-3 bg-white text-[#0d0e11] text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-full">${p.badge}</span>` : ""}
+          <span class="text-[11px] font-mono-num uppercase tracking-widest text-neutral-400 mb-1">${p.category || "Modèle"}</span>
+          <span class="font-serif-editorial text-4xl font-bold">${(p.category || "M").slice(0, 1)}</span>
+        </div>
+      `;
+    }
+
+    function cardImageHtml(p) {
+      const imgUrl = normalizeImageUrl(p.image);
+      if (!imgUrl) return fallbackVisualHtml(p, false);
+      return `
+        <div class="relative w-full h-52 bg-[#0d0e11] overflow-hidden">
+          ${p.badge ? `<span class="absolute top-3 left-3 z-10 bg-white text-[#0d0e11] text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-full">${p.badge}</span>` : ""}
+          <img src="${imgUrl}" alt="${p.title}" loading="lazy"
+               class="w-full h-full object-cover"
+               onerror="this.parentElement.innerHTML = \`${fallbackVisualHtml(p, false).replace(/`/g, "")}\`">
+        </div>
+      `;
+    }
+
     function getWhatsAppLink(p) {
-      const msg = `Bonjour M-Studio, je souhaite commander ce modèle :\n\n• Produit : ${p.title}\n• Catégorie : ${p.category}\n• Prix : ${p.price}`;
+      const msg = `Bonjour M-Studio, je souhaite commander :\n• ${p.title} (${p.category}) — ${p.price}`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -215,8 +250,8 @@
       document.querySelectorAll(".filter-pill").forEach(btn => {
         const active = btn.dataset.filter === cat;
         btn.className = active
-          ? "filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white"
-          : "filter-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border hairline text-slate-400";
+          ? "filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#0d0e11] text-white"
+          : "filter-pill px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 text-neutral-700";
       });
       renderProducts();
     };
@@ -232,7 +267,7 @@
         return matchCat && matchQ;
       });
 
-      document.getElementById("results-count").textContent = `${filtered.length} modèle${filtered.length > 1 ? "s" : ""}`;
+      document.getElementById("results-count").textContent = `${filtered.length}`;
       if (!filtered.length) {
         grid.innerHTML = "";
         empty.classList.remove("hidden");
@@ -241,16 +276,23 @@
       empty.classList.add("hidden");
 
       grid.innerHTML = filtered.map(p => `
-        <article class="product-card rounded-xl overflow-hidden flex flex-col justify-between p-5">
+        <article class="editorial-card rounded-3xl overflow-hidden flex flex-col justify-between">
           <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs text-blue-400">${p.category}</span>
-              <span class="text-sm font-bold font-mono-num text-white">${p.price}</span>
+            ${cardImageHtml(p)}
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-mono-num uppercase text-neutral-500">${p.category}</span>
+                <span class="text-sm font-bold font-mono-num">${p.price}</span>
+              </div>
+              <h3 class="font-serif-editorial text-2xl font-bold leading-snug mb-1">${p.title}</h3>
+              <p class="text-xs text-neutral-600 line-clamp-2">${p.description || ""}</p>
             </div>
-            <h3 class="text-base font-semibold text-white mb-1">${p.title}</h3>
-            <p class="text-xs text-slate-400 line-clamp-2">${p.description || ""}</p>
           </div>
-          <a href="${getWhatsAppLink(p)}" target="_blank" class="mt-4 btn-accent py-2 rounded-lg text-xs font-medium text-center">Commander</a>
+          <div class="px-5 pb-5">
+            <a href="${getWhatsAppLink(p)}" target="_blank" class="block w-full pill-dark py-2.5 rounded-full text-xs font-medium text-center hover:opacity-90 transition">
+              Commander
+            </a>
+          </div>
         </article>
       `).join("");
     };
@@ -259,14 +301,14 @@
       const list = document.getElementById("admin-products-list");
       document.getElementById("admin-count").textContent = products.length;
       list.innerHTML = products.map(p => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-[#05070c] border hairline text-xs">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#14161c] border border-white/10 text-xs">
           <div>
             <p class="font-semibold text-white">${p.title}</p>
-            <p class="text-slate-500">${p.category} · ${p.price}</p>
+            <p class="text-neutral-400">${p.category} · ${p.price}</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="modifierProduit('${p.id}')" class="btn-ghost px-2.5 py-1 rounded">Modifier</button>
-            <button onclick="supprimerProduit('${p.id}')" class="px-2.5 py-1 rounded bg-red-600/20 text-red-300 border border-red-500/30">Supprimer</button>
+            <button onclick="modifierProduit('${p.id}')" class="px-2.5 py-1 rounded bg-white/10">Modifier</button>
+            <button onclick="supprimerProduit('${p.id}')" class="px-2.5 py-1 rounded bg-red-600/20 text-red-300">Supprimer</button>
           </div>
         </div>
       `).join("");
@@ -275,6 +317,10 @@
     window.openProductModal = function(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
+      const imgUrl = normalizeImageUrl(p.image);
+      document.getElementById("pm-visual").innerHTML = imgUrl
+        ? `<img src="${imgUrl}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = \`${fallbackVisualHtml(p, true).replace(/`/g, "")}\`">`
+        : fallbackVisualHtml(p, true);
       document.getElementById("pm-cat").textContent = p.category;
       document.getElementById("pm-price").textContent = p.price;
       document.getElementById("pm-title").textContent = p.title;
@@ -312,20 +358,19 @@
     };
 
     window.supprimerProduit = async function(id) {
-      if (!auth.currentUser) return alert("Connectez-vous d'abord avec votre compte admin.");
+      if (!auth.currentUser) return alert("Connectez-vous d'abord.");
       if (!confirm("Supprimer ce modèle ?")) return;
       try {
         await deleteDoc(doc(db, "products", id));
       } catch (err) {
         console.error(err);
-        alert("Erreur de suppression : vérifiez vos règles Firestore.");
+        alert("Erreur de suppression.");
       }
     };
 
     document.getElementById("product-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!auth.currentUser) return alert("Connectez-vous d'abord avec votre compte admin.");
-
+      if (!auth.currentUser) return alert("Connectez-vous d'abord.");
       const editId = document.getElementById("edit-id").value;
       const payload = {
         title: document.getElementById("p-title").value.trim(),
@@ -333,10 +378,9 @@
         price: document.getElementById("p-price").value.trim(),
         badge: document.getElementById("p-badge").value,
         specs: document.getElementById("p-specs").value.trim(),
-        image: document.getElementById("p-image").value.trim(),
+        image: normalizeImageUrl(document.getElementById("p-image").value),
         description: document.getElementById("p-desc").value.trim()
       };
-
       try {
         if (editId) {
           await updateDoc(doc(db, "products", editId), payload);
@@ -352,20 +396,16 @@
 
     document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("admin-email").value.trim();
-      const password = document.getElementById("admin-password").value;
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-password").value);
         e.target.reset();
       } catch (err) {
         console.error(err);
-        alert("Connexion refusée : vérifiez l'e-mail ou le mot de passe.");
+        alert("Connexion refusée.");
       }
     });
 
-    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
-      await signOut(auth);
-    });
+    document.getElementById("admin-logout-btn").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (user) => {
       const logged = Boolean(user);
@@ -376,15 +416,15 @@
       document.getElementById("admin-user-label").textContent = logged ? `Connecté : ${user.email}` : "Connexion Firebase requise.";
     });
 
-    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
+    onSnapshot(collection(db, "products"), (snapshot) => {
       products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      products.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       renderProducts();
       renderAdminList();
       document.getElementById("sync-status").textContent = "Synchronisé en temps réel.";
     }, (err) => {
       console.error(err);
-      document.getElementById("sync-status").textContent = "Erreur de lecture Firestore — vérifiez vos règles.";
+      document.getElementById("sync-status").textContent = "Erreur de lecture Firestore.";
     });
   </script>
 </body>
