@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M-Studio — Catalogue</title>
+  <title>M-Studio — Modèles numériques professionnels</title>
   <meta name="description" content="M-Studio : modèles PowerPoint, Excel, Word et pages de garde en MRU. Achat direct via WhatsApp." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,80 +12,150 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #060913;
+      background: radial-gradient(circle at top, #111c3a 0%, #060913 48%, #04060d 100%);
       color: #F9FAFB;
       overflow-x: hidden;
     }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(15, 23, 48, 0.92) 0%, rgba(10, 15, 31, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 20px 40px -24px rgba(37, 99, 235, 0.45);
+    }
     .pill-active {
-      background: #1D4ED8;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
       color: #FFFFFF;
-      border-color: #60A5FA;
-      box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
+      border-color: #93C5FD;
+      box-shadow: 0 0 22px rgba(37, 99, 235, 0.45);
     }
     .cat-active {
       border-color: #3B82F6 !important;
-      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.55), 0 18px 36px -22px rgba(37, 99, 235, 0.55);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- HEADER SOMBRE -->
-  <header class="sticky top-0 z-40 bg-[#060913]/95 backdrop-blur border-b border-white/10">
-    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <!-- HEADER STICKY -->
+  <header class="sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <a href="#" class="flex items-center gap-2.5 shrink-0">
-        <span class="text-[#2563EB] font-extrabold text-2xl leading-none">M</span>
+        <span class="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center font-extrabold text-lg text-white shadow-lg shadow-blue-600/30">M</span>
         <span class="font-bold text-lg tracking-tight text-white">M-Studio</span>
-        <span class="text-xs sm:text-sm text-slate-300 ml-1">Catalogue</span>
+        <span class="hidden sm:inline text-xs text-slate-400 border-l border-white/15 pl-2.5">Catalogue</span>
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openCartModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/10 transition">
-          Panier <span id="cart-count" class="ml-1 px-1.5 py-0.5 rounded bg-[#2563EB] text-white">0</span>
+        <button onclick="openCartModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/10 transition flex items-center gap-1.5">
+          <span>Panier</span>
+          <span id="cart-count" class="px-1.5 py-0.5 rounded-md bg-[#2563EB] text-white text-[11px]">0</span>
         </button>
         <a id="header-contact-wa" href="https://wa.me/22249516554" target="_blank"
-           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#172554] hover:bg-[#1D4ED8] text-white border border-blue-400/20 transition">
+           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2563EB] hover:bg-blue-500 text-white transition">
           Contact
         </a>
-        <button onclick="openAdminModal()" class="hidden sm:inline-flex px-2.5 py-2 rounded-xl text-xs text-slate-300 hover:text-white border border-white/10 transition">
+        <button onclick="openAdminModal()" class="px-2.5 py-2 rounded-xl text-xs text-slate-300 hover:text-white border border-white/10 transition">
           Admin
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 space-y-10">
+
+    <!-- HERO ÉPURÉ -->
+    <section class="rounded-3xl glass-card px-6 py-9 sm:px-10 sm:py-12 text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-200 text-xs font-medium">
+        PPTX · XLSX · DOCX · PDF · Sans création de compte
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+        Des modèles prêts à l'emploi, <span class="text-blue-400">pensés pour convaincre.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Choisissez votre modèle, vérifiez l'aperçu et commandez directement sur WhatsApp en <strong>MRU</strong> via <strong>Bankily</strong>, <strong>Masrivi</strong> ou <strong>Sedad</strong>.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-1">
+        <a href="#catalogue" class="px-6 py-3 rounded-xl text-sm font-semibold bg-[#2563EB] hover:bg-blue-500 text-white transition">
+          Explorer le catalogue
+        </a>
+        <a href="#promotions" class="px-6 py-3 rounded-xl text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition">
+          Voir les promotions
+        </a>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5 pt-3 max-w-xl mx-auto text-[11px] sm:text-xs text-slate-300">
+        <div class="rounded-xl bg-white/5 border border-white/10 py-2 px-3">100% modifiable</div>
+        <div class="rounded-xl bg-white/5 border border-white/10 py-2 px-3">Paiement MRU local</div>
+        <div class="rounded-xl bg-white/5 border border-white/10 py-2 px-3">Envoi WhatsApp direct</div>
+      </div>
+    </section>
 
     <!-- CARTES CATÉGORIES (P, X, W, G) -->
     <section id="categories" class="space-y-4">
-      <article id="cat-card-PowerPoint" onclick="selectCategory('PowerPoint');scrollToCatalog()"
-               class="cursor-pointer rounded-2xl bg-[#0B1020] border border-white/10 hover:border-blue-500/60 p-5 transition">
-        <div class="w-12 h-12 rounded-xl bg-[#4A1C14] text-[#FDBA74] flex items-center justify-center font-extrabold text-lg mb-4">P</div>
-        <div class="text-xl font-bold text-white">PowerPoint</div>
-      </article>
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Catégories</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Cliquez sur un univers pour filtrer instantanément.</p>
+        </div>
+      </div>
 
-      <article id="cat-card-Excel" onclick="selectCategory('Excel');scrollToCatalog()"
-               class="cursor-pointer rounded-2xl bg-[#0B1020] border border-white/10 hover:border-blue-500/60 p-5 transition">
-        <div class="w-12 h-12 rounded-xl bg-[#133322] text-[#86EFAC] flex items-center justify-center font-extrabold text-lg mb-4">X</div>
-        <div class="text-xl font-bold text-white">Excel</div>
-      </article>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <article id="cat-card-PowerPoint" onclick="selectCategory('PowerPoint');scrollToCatalog()"
+                 class="cursor-pointer rounded-2xl glass-card p-5 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#4A1C14] text-[#FDBA74] flex items-center justify-center font-extrabold text-lg shrink-0">P</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-white">PowerPoint</h3>
+              <span id="count-PowerPoint" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Pitchs, présentations financières, cours et rapports visuels.</p>
+          </div>
+        </article>
 
-      <article id="cat-card-Word" onclick="selectCategory('Word');scrollToCatalog()"
-               class="cursor-pointer rounded-2xl bg-[#0B1020] border border-white/10 hover:border-blue-500/60 p-5 transition">
-        <div class="w-12 h-12 rounded-xl bg-[#172554] text-[#93C5FD] flex items-center justify-center font-extrabold text-lg mb-4">W</div>
-        <div class="text-xl font-bold text-white">Word</div>
-      </article>
+        <article id="cat-card-Excel" onclick="selectCategory('Excel');scrollToCatalog()"
+                 class="cursor-pointer rounded-2xl glass-card p-5 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#133322] text-[#86EFAC] flex items-center justify-center font-extrabold text-lg shrink-0">X</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-white">Excel</h3>
+              <span id="count-Excel" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Comptabilité, budgets, facturation et tableaux de bord.</p>
+          </div>
+        </article>
 
-      <article id="cat-card-Pages de garde" onclick="selectCategory('Pages de garde');scrollToCatalog()"
-               class="cursor-pointer rounded-2xl bg-[#0B1020] border border-white/10 hover:border-blue-500/60 p-5 transition">
-        <div class="w-12 h-12 rounded-xl bg-[#27303F] text-[#E2E8F0] flex items-center justify-center font-extrabold text-lg mb-4">G</div>
-        <div class="text-xl font-bold text-white">Pages de garde</div>
-      </article>
+        <article id="cat-card-Word" onclick="selectCategory('Word');scrollToCatalog()"
+                 class="cursor-pointer rounded-2xl glass-card p-5 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#172554] text-[#93C5FD] flex items-center justify-center font-extrabold text-lg shrink-0">W</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-white">Word</h3>
+              <span id="count-Word" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">CV modernes, lettres officielles, rapports de stage et dossiers.</p>
+          </div>
+        </article>
+
+        <article id="cat-card-Pages de garde" onclick="selectCategory('Pages de garde');scrollToCatalog()"
+                 class="cursor-pointer rounded-2xl glass-card p-5 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#27303F] text-[#E2E8F0] flex items-center justify-center font-extrabold text-lg shrink-0">G</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-white">Pages de garde</h3>
+              <span id="count-Pages de garde" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Mémoires, TFE, exposés universitaires et documents soignés.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- FILTRES EN PILULES + RECHERCHE -->
-    <section id="catalogue" class="space-y-5 pt-2">
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
+    <!-- FILTRES + CATALOGUE -->
+    <section id="catalogue" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-center gap-2">
         <button data-cat="Tous" onclick="selectCategory('Tous')" class="cat-pill pill-active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition">Tous les modèles</button>
         <button data-cat="PowerPoint" onclick="selectCategory('PowerPoint')" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#0B1020] text-slate-200 border border-white/15 hover:border-blue-400/50 transition">PowerPoint</button>
         <button data-cat="Excel" onclick="selectCategory('Excel')" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#0B1020] text-slate-200 border border-white/15 hover:border-blue-400/50 transition">Excel</button>
@@ -94,10 +164,10 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2.5">
-        <input id="search-input" type="search" oninput="renderCatalog()" placeholder="Rechercher un modèle..."
-               class="flex-1 bg-[#0B1020] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500">
+        <input id="search-input" type="search" oninput="renderCatalog()" placeholder="Rechercher un modèle, un thème, un format..."
+               class="flex-1 bg-[#0B1020] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500">
         <select id="sort-select" onchange="renderCatalog()"
-                class="bg-[#0B1020] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-slate-200">
+                class="bg-[#0B1020] border border-white/15 rounded-xl px-4 py-3 text-sm text-slate-200">
           <option value="popularity">Popularité</option>
           <option value="newest">Nouveautés</option>
           <option value="price-asc">Prix croissant (MRU)</option>
@@ -105,35 +175,46 @@
         </select>
       </div>
 
-      <p id="sync-status" class="text-xs text-slate-400">Synchronisation Firestore...</p>
+      <div class="flex items-center justify-between text-xs text-slate-400">
+        <span id="sync-status">Synchronisation Firestore...</span>
+        <span id="result-count"></span>
+      </div>
 
-      <!-- GRILLE PRODUITS -->
-      <div id="products-grid" class="grid sm:grid-cols-2 gap-4"></div>
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
       <!-- PROMOTIONS -->
-      <div id="promotions" class="pt-4 space-y-3">
-        <h2 class="text-lg font-bold text-white">Promotions</h2>
-        <div id="promo-grid" class="grid sm:grid-cols-2 gap-4"></div>
+      <div id="promotions" class="pt-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-white">Promotions</h2>
+          <span class="text-xs text-blue-300">Offres limitées en MRU</span>
+        </div>
+        <div id="promo-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
 
       <!-- AVIS CLIENTS -->
-      <div id="avis" class="pt-4 space-y-3">
-        <h2 class="text-lg font-bold text-white">Avis clients</h2>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <div class="rounded-2xl bg-[#0B1020] border border-white/10 p-4 text-xs">
-            <div class="text-blue-400 font-bold mb-1">★★★★★ · Excel</div>
-            <p class="text-slate-300 leading-relaxed">« Tableau clair et rapide à adapter pour mon suivi mensuel. »</p>
-            <div class="text-slate-400 mt-2">Aminata S. · Nouakchott</div>
+      <div id="avis" class="pt-4 space-y-4">
+        <h2 class="text-xl font-bold text-white">Avis clients</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-2xl glass-card p-5 text-xs flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 font-semibold mb-2">★★★★★ <span class="text-slate-400 font-normal ml-1">Excel</span></div>
+              <p class="text-slate-200 text-sm leading-relaxed">« Tableau clair et rapide à adapter pour mon suivi mensuel. »</p>
+            </div>
+            <div class="text-slate-400 mt-4 pt-3 border-t border-white/10">Aminata S. · Nouakchott</div>
           </div>
-          <div class="rounded-2xl bg-[#0B1020] border border-white/10 p-4 text-xs">
-            <div class="text-blue-400 font-bold mb-1">★★★★★ · PowerPoint</div>
-            <p class="text-slate-300 leading-relaxed">« Présentation soignée, idéale pour un pitch ou un exposé. »</p>
-            <div class="text-slate-400 mt-2">Yacoub M. · Nouadhibou</div>
+          <div class="rounded-2xl glass-card p-5 text-xs flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 font-semibold mb-2">★★★★★ <span class="text-slate-400 font-normal ml-1">PowerPoint</span></div>
+              <p class="text-slate-200 text-sm leading-relaxed">« Présentation soignée, idéale pour un pitch ou un exposé. »</p>
+            </div>
+            <div class="text-slate-400 mt-4 pt-3 border-t border-white/10">Yacoub M. · Nouadhibou</div>
           </div>
-          <div class="rounded-2xl bg-[#0B1020] border border-white/10 p-4 text-xs">
-            <div class="text-blue-400 font-bold mb-1">★★★★☆ · Pages de garde</div>
-            <p class="text-slate-300 leading-relaxed">« Mise en page propre pour mon rapport de stage. »</p>
-            <div class="text-slate-400 mt-2">Mariem D. · Rosso</div>
+          <div class="rounded-2xl glass-card p-5 text-xs flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 font-semibold mb-2">★★★★☆ <span class="text-slate-400 font-normal ml-1">Pages de garde</span></div>
+              <p class="text-slate-200 text-sm leading-relaxed">« Mise en page propre pour mon rapport de stage. »</p>
+            </div>
+            <div class="text-slate-400 mt-4 pt-3 border-t border-white/10">Mariem D. · Rosso</div>
           </div>
         </div>
       </div>
@@ -145,22 +226,51 @@
     <button onclick="openAdminModal()" class="underline hover:text-white">Admin</button>
   </footer>
 
+  <!-- MODAL APERÇU PRODUIT -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('product-modal')">
+    <div class="bg-[#0B1020] text-white border border-white/15 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-[11px] text-blue-300">
+            <span id="pm-cat"></span>
+            <span>·</span>
+            <span id="pm-format"></span>
+          </div>
+          <h3 id="pm-title" class="text-xl font-bold text-white mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal('product-modal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div id="pm-media" class="rounded-xl overflow-hidden bg-[#060913] border border-white/10"></div>
+      <p id="pm-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+        <div id="pm-price" class="text-xl font-extrabold text-white"></div>
+        <div class="flex gap-2">
+          <button id="pm-add-cart" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/20 hover:bg-white/10">Ajouter au panier</button>
+          <a id="pm-whatsapp" href="#" target="_blank" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-blue-500 text-white">Acheter WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PANIER & WHATSAPP -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('cart-modal')">
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('cart-modal')">
     <div class="bg-[#0B1020] text-white border border-white/15 rounded-2xl max-w-md w-full p-5 space-y-4">
       <div class="flex justify-between items-center">
-        <h3 class="font-bold text-base">Panier</h3>
-        <button onclick="closeModal('cart-modal')" class="text-slate-400">✕</button>
+        <h3 class="font-bold text-base">Votre panier</h3>
+        <button onclick="closeModal('cart-modal')" class="text-slate-400 hover:text-white">✕</button>
       </div>
       <div id="cart-items" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
       <div class="flex justify-between font-bold text-sm border-t border-white/10 pt-3">
-        <span>Total</span><span id="cart-total">0 MRU</span>
+        <span>Total</span><span id="cart-total" class="text-blue-300">0 MRU</span>
       </div>
-      <select id="payment-method" onchange="updateWhatsAppCartLink()" class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2.5 text-xs">
-        <option value="Bankily">Bankily</option>
-        <option value="Masrivi">Masrivi</option>
-        <option value="Sedad">Sedad</option>
-      </select>
+      <div class="space-y-1.5">
+        <label class="block text-xs text-slate-300">Moyen de paiement (MRU)</label>
+        <select id="payment-method" onchange="updateWhatsAppCartLink()" class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2.5 text-xs">
+          <option value="Bankily">Bankily</option>
+          <option value="Masrivi">Masrivi</option>
+          <option value="Sedad">Sedad</option>
+        </select>
+      </div>
       <a id="cart-whatsapp-link" href="#" target="_blank"
          class="block w-full py-3 rounded-xl text-sm font-semibold text-center bg-[#2563EB] hover:bg-blue-500 transition">
         Acheter via WhatsApp
@@ -169,7 +279,7 @@
   </div>
 
   <!-- MODAL ADMIN -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-modal')">
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-modal')">
     <div class="bg-[#0B1020] text-white border border-white/15 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5">
       <div class="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
         <div><h3 class="font-bold">Admin M-Studio</h3><p id="admin-status" class="text-xs text-slate-400">Connexion requise</p></div>
@@ -255,24 +365,49 @@
 
     function renderCard(p) {
       const hasPromo = p.promoPrice && Number(p.promoPrice) > 0 && Number(p.promoPrice) < Number(p.price);
+      const pct = hasPromo ? Math.round((1 - Number(p.promoPrice) / Number(p.price)) * 100) : 0;
       const src = cleanUrl(p.image);
       const msg = `Bonjour M-Studio, je souhaite acheter : ${p.title} (${p.category}, ${fmtMru(effPrice(p))}).`;
-      return `<article class="rounded-2xl bg-[#0B1020] border border-white/10 overflow-hidden flex flex-col">
-        ${src ? `<div class="aspect-[16/10] bg-[#060913] overflow-hidden"><img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.parentElement.remove()"></div>` : ""}
+      return `<article class="rounded-2xl glass-card overflow-hidden flex flex-col">
+        <div onclick="openProductModal('${esc(p.id)}')" class="cursor-pointer relative aspect-[16/10] bg-[#060913] overflow-hidden border-b border-white/10">
+          ${src ? `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.remove()">` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs font-medium">${esc(p.category)}</div>`}
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#060913]/85 border border-white/10 text-[10px] font-semibold text-slate-200">${esc(p.format || p.category)}</span>
+          ${hasPromo ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#2563EB] text-[10px] font-bold text-white">-${pct}%</span>` : ""}
+        </div>
         <div class="p-4 flex-1 flex flex-col">
-          <div class="flex justify-between text-[11px] text-slate-400"><span>${esc(p.category)}</span><span>${esc(p.format || "")}</span></div>
-          <h3 class="font-bold text-white mt-1">${esc(p.title)}</h3>
+          <div class="text-[11px] text-blue-300 font-medium">${esc(p.category)}</div>
+          <h3 onclick="openProductModal('${esc(p.id)}')" class="cursor-pointer font-bold text-white text-base mt-0.5 hover:text-blue-300 transition">${esc(p.title)}</h3>
           <p class="text-xs text-slate-400 line-clamp-2 mt-1">${esc(p.description)}</p>
           <div class="mt-auto pt-4 flex items-center justify-between gap-2">
-            <div>${hasPromo ? `<span class="text-xs line-through text-slate-500 mr-1">${fmtMru(p.price)}</span><span class="font-bold text-blue-400">${fmtMru(p.promoPrice)}</span>` : `<span class="font-bold text-white">${fmtMru(p.price)}</span>`}</div>
+            <div class="leading-tight">
+              ${hasPromo ? `<div class="text-[11px] line-through text-slate-500">${fmtMru(p.price)}</div><div class="font-extrabold text-blue-400 text-sm">${fmtMru(p.promoPrice)}</div>` : `<div class="font-extrabold text-white text-sm">${fmtMru(p.price)}</div>`}
+            </div>
             <div class="flex gap-1.5">
-              <button onclick="addToCart('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs border border-white/15 hover:bg-white/10">Panier</button>
-              <a href="${esc(waUrl(msg))}" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] hover:bg-blue-500 text-white">WhatsApp</a>
+              <button onclick="addToCart('${esc(p.id)}')" class="px-3 py-2 rounded-xl text-xs font-medium border border-white/15 hover:bg-white/10 transition">Panier</button>
+              <a href="${esc(waUrl(msg))}" target="_blank" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-blue-500 text-white transition">WhatsApp</a>
             </div>
           </div>
         </div>
       </article>`;
     }
+
+    window.openProductModal = id => {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const src = cleanUrl(p.image);
+      const msg = `Bonjour M-Studio, je souhaite acheter : ${p.title} (${p.category}, ${fmtMru(effPrice(p))}).`;
+      document.getElementById("pm-cat").textContent = p.category || "";
+      document.getElementById("pm-format").textContent = p.format || "Modifiable";
+      document.getElementById("pm-title").textContent = p.title || "";
+      document.getElementById("pm-desc").textContent = p.description || "";
+      document.getElementById("pm-price").textContent = fmtMru(effPrice(p));
+      document.getElementById("pm-media").innerHTML = src
+        ? `<img src="${esc(src)}" alt="${esc(p.title)}" class="w-full max-h-72 object-cover" onerror="this.parentElement.innerHTML='<div class=\\'p-8 text-center text-xs text-slate-400\\'>Aperçu indisponible</div>'">`
+        : `<div class="p-8 text-center text-xs text-slate-400">Aperçu ${esc(p.category)}</div>`;
+      document.getElementById("pm-add-cart").onclick = () => { addToCart(p.id); closeModal("product-modal"); openCartModal(); };
+      document.getElementById("pm-whatsapp").href = waUrl(msg);
+      document.getElementById("product-modal").classList.remove("hidden");
+    };
 
     window.renderCatalog = function () {
       const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
@@ -283,7 +418,13 @@
       else if (sort === "newest") list.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
       else list.sort((a,b) => (b.popularity||0) - (a.popularity||0));
 
-      document.getElementById("products-grid").innerHTML = list.length ? list.map(renderCard).join("") : `<div class="col-span-full rounded-2xl bg-[#0B1020] border border-white/10 p-8 text-center text-sm text-slate-400">Aucun modèle pour ce filtre.</div>`;
+      ["PowerPoint","Excel","Word","Pages de garde"].forEach(c => {
+        const el = document.getElementById(`count-${c}`);
+        if (el) el.textContent = products.filter(p => p.category === c).length;
+      });
+
+      document.getElementById("result-count").textContent = `${list.length} résultat(s)`;
+      document.getElementById("products-grid").innerHTML = list.length ? list.map(renderCard).join("") : `<div class="col-span-full rounded-2xl glass-card p-8 text-center text-sm text-slate-400">Aucun modèle pour ce filtre.</div>`;
       const promos = products.filter(p => p.promoPrice && Number(p.promoPrice) > 0 && Number(p.promoPrice) < Number(p.price));
       document.getElementById("promo-grid").innerHTML = promos.length ? promos.map(renderCard).join("") : `<p class="text-xs text-slate-500">Aucune promotion active.</p>`;
     };
