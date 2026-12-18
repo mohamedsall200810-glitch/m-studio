@@ -4,649 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MStudio — Des modèles professionnels pour chaque idée.</title>
-  <meta name="description" content="Boutique de modèles numériques modifiables PowerPoint, Excel, Word et pages de garde." />
+  <meta name="description" content="Modèles PowerPoint, Excel, Word et pages de garde modifiables. Boutique numérique MStudio." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy: #111827;
-      --electric: #2563EB;
-      --white: #FFFFFF;
-      --light: #F3F4F6;
-      --ink: #1F2937;
-    }
-    body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--ink); }
-    .card-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    .card-lift:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(17, 24, 39, .35); border-color: rgba(37, 99, 235, .45); }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #F3F4F6; color: #1F2937; overflow-x: hidden; }
+    .card-pro { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .card-pro:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -20px rgba(17, 24, 39, .28); border-color: rgba(37, 99, 235, .45); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- HEADER -->
+  <!-- HEADER STICKY -->
   <header class="sticky top-0 z-40 bg-[#111827] text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#" class="flex items-center gap-2.5 shrink-0">
-        <span class="w-9 h-9 rounded-lg bg-[#2563EB] flex items-center justify-center font-extrabold text-sm tracking-tight">M</span>
+        <span class="w-9 h-9 rounded-lg bg-[#2563EB] flex items-center justify-center font-extrabold text-base">M</span>
         <div class="leading-tight">
           <div class="font-bold text-base tracking-tight">MStudio</div>
-          <div class="hidden sm:block text-[10px] text-slate-300">Modèles numériques</div>
+          <div class="hidden sm:block text-[10px] text-slate-400">Modèles numériques</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-300">
-        <a href="#categories" class="hover:text-white">Catégories</a>
-        <a href="#catalogue" class="hover:text-white">Catalogue</a>
-        <a href="#promotions" class="hover:text-white">Promotions</a>
-        <a href="#avantages" class="hover:text-white">Avantages</a>
-        <a href="#legal" class="hover:text-white">Infos légales</a>
+      <nav class="hidden xl:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#categories" class="hover:text-white transition">Catégories</a>
+        <a href="#catalogue" class="hover:text-white transition">Catalogue</a>
+        <a href="#promotions" class="hover:text-white transition">Promotions</a>
+        <a href="#avantages" class="hover:text-white transition">Avantages</a>
+        <a href="#legal" class="hover:text-white transition">Infos légales</a>
       </nav>
 
-      <div class="flex items-center gap-2 flex-1 max-w-xs mx-2 hidden md:flex">
+      <div class="hidden md:flex items-center flex-1 max-w-xs mx-2">
         <input id="nav-search" type="search" oninput="syncSearch(this.value)" placeholder="Rechercher un modèle..."
                class="w-full bg-white/10 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#2563EB]">
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openAccountModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15">
-          Mon compte
-        </button>
-        <button onclick="openCartModal()" class="relative px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] hover:bg-blue-500">
+        <button onclick="openAccountModal()" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 transition">Mon compte</button>
+        <button onclick="openCartModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] hover:bg-blue-500 transition">
           Panier <span id="cart-count" class="ml-1 px-1.5 py-0.5 rounded bg-black/25">0</span>
         </button>
-        <button onclick="openAdminModal()" class="px-2.5 py-1.5 rounded-lg text-xs border border-white/20 hover:bg-white/10">
-          Admin
+        <button onclick="openAdminModal()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs border border-white/20 hover:bg-white/10 transition">Admin</button>
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="xl:hidden p-2 rounded-lg border border-white/15 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-[#111827] px-4 py-4 space-y-2 text-sm">
+      <input id="mobile-search" type="search" oninput="syncSearch(this.value)" placeholder="Rechercher..." class="w-full bg-white/10 border border-white/15 rounded-lg px-3 py-2 text-xs text-white mb-2">
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <a href="#categories" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Catégories</a>
+        <a href="#catalogue" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Catalogue</a>
+        <a href="#promotions" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Promotions</a>
+        <a href="#avantages" onclick="toggleMobileMenu()" class="p-2 rounded bg-white/5">Avantages</a>
+        <button onclick="toggleMobileMenu();openAccountModal()" class="p-2 rounded bg-white/10 text-left">Mon compte</button>
+        <button onclick="toggleMobileMenu();openAdminModal()" class="p-2 rounded bg-white/10 text-left">Admin</button>
       </div>
     </div>
   </header>
 
   <!-- HERO -->
   <section class="bg-[#111827] text-white border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
         <span class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-[#2563EB]/20 text-blue-200 border border-[#2563EB]/40">
-          Formats natifs PPTX · XLSX · DOCX · PDF
+          Formats disponibles : PPTX · XLSX · DOCX · PDF
         </span>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
           Des modèles professionnels pour chaque idée.
         </h1>
-        <p class="text-slate-300 text-base max-w-2xl leading-relaxed">
-          Présentations, tableaux financiers, documents Word et pages de garde prêts à personnaliser. Accès aux fichiers débloqué uniquement après confirmation effective du paiement.
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+          Présentations PowerPoint, tableaux Excel, documents Word et pages de garde prêts à personnaliser. Accès aux fichiers débloqué uniquement après confirmation réelle du paiement.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#catalogue" class="px-6 py-3 rounded-lg text-sm font-semibold bg-[#2563EB] hover:bg-blue-500">
-            Découvrir les modèles
-          </a>
-          <a href="#promotions" class="px-6 py-3 rounded-lg text-sm font-medium border border-white/20 hover:bg-white/10">
-            Voir les promotions
-          </a>
+          <a href="#catalogue" class="px-6 py-3 rounded-lg text-sm font-semibold bg-[#2563EB] hover:bg-blue-500 transition">Découvrir les modèles</a>
+          <a href="#promotions" class="px-6 py-3 rounded-lg text-sm font-medium border border-white/20 hover:bg-white/10 transition">Voir les promotions</a>
         </div>
       </div>
 
-      <div class="lg:col-span-5">
-        <div class="bg-white text-[#1F2937] rounded-2xl p-5 shadow-2xl border border-slate-200">
+      <div class="lg:col-span-6">
+        <div class="bg-white text-[#1F2937] rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200">
           <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
-            <span>Aperçu studio — Démo</span>
-            <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] font-semibold">4 catégories</span>
-          </div>
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <button onclick="selectCategory('PowerPoint')" class="p-3.5 rounded-xl bg-[#F3F4F6] hover:bg-blue-50 text-left border border-slate-200">
-              <div class="font-bold text-[#111827]">PowerPoint</div>
-              <div class="text-slate-500 mt-0.5">Pitch, finance, scolaire</div>
-            </button>
-            <button onclick="selectCategory('Excel')" class="p-3.5 rounded-xl bg-[#F3F4F6] hover:bg-blue-50 text-left border border-slate-200">
-              <div class="font-bold text-[#111827]">Excel</div>
-              <div class="text-slate-500 mt-0.5">Compta, budgets, KPI</div>
-            </button>
-            <button onclick="selectCategory('Word')" class="p-3.5 rounded-xl bg-[#F3F4F6] hover:bg-blue-50 text-left border border-slate-200">
-              <div class="font-bold text-[#111827]">Word</div>
-              <div class="text-slate-500 mt-0.5">CV, rapports, lettres</div>
-            </button>
-            <button onclick="selectCategory('Pages de garde')" class="p-3.5 rounded-xl bg-[#F3F4F6] hover:bg-blue-50 text-left border border-slate-200">
-              <div class="font-bold text-[#111827]">Pages de garde</div>
-              <div class="text-slate-500 mt-0.5">TFE, stage, université</div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATÉGORIES -->
-  <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-6">
-    <h2 class="text-2xl font-bold text-[#111827] mb-5">Catégories</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-xl p-5 border border-slate-200">
-        <h3 class="font-bold text-[#111827]">PowerPoint</h3>
-        <p class="text-xs text-slate-600 mt-1.5">Présentations professionnelles, scolaires, commerciales, financières, minimalistes et projets.</p>
-      </div>
-      <div class="bg-white rounded-xl p-5 border border-slate-200">
-        <h3 class="font-bold text-[#111827]">Excel</h3>
-        <p class="text-xs text-slate-600 mt-1.5">Tableaux comptables, gestion, budgets personnels, facturation, dépenses, calculs et tableaux de bord.</p>
-      </div>
-      <div class="bg-white rounded-xl p-5 border border-slate-200">
-        <h3 class="font-bold text-[#111827]">Word</h3>
-        <p class="text-xs text-slate-600 mt-1.5">CV professionnels, lettres de motivation, rapports de stage, documents administratifs et rapports.</p>
-      </div>
-      <div class="bg-white rounded-xl p-5 border border-slate-200">
-        <h3 class="font-bold text-[#111827]">Pages de garde</h3>
-        <p class="text-xs text-slate-600 mt-1.5">Couvertures scolaires, universitaires, rapports de stage, TFE et documents professionnels.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATALOGUE + FILTRES -->
-  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-      <div>
-        <h2 class="text-2xl font-bold text-[#111827]">Catalogue des modèles</h2>
-        <p id="sync-status" class="text-xs text-slate-500 mt-1">Chargement Firestore...</p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <input id="search-input" type="search" oninput="renderCatalog()" placeholder="Mot-clé, logiciel..."
-               class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs w-52">
-        <select id="sort-select" onchange="renderCatalog()" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
-          <option value="featured">Popularité</option>
-          <option value="newest">Nouveautés</option>
-          <option value="price-asc">Prix croissant</option>
-          <option value="price-desc">Prix décroissant</option>
-        </select>
-        <input id="max-price" type="number" min="0" step="1" oninput="renderCatalog()" placeholder="Prix max (€)"
-               class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs w-28">
-      </div>
-    </div>
-
-    <div class="flex flex-wrap gap-2 pb-6 border-b border-slate-200 mb-7">
-      <button data-cat="Tous" onclick="selectCategory('Tous')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-white">Tous</button>
-      <button data-cat="PowerPoint" onclick="selectCategory('PowerPoint')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-[#1F2937]">PowerPoint</button>
-      <button data-cat="Excel" onclick="selectCategory('Excel')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-[#1F2937]">Excel</button>
-      <button data-cat="Word" onclick="selectCategory('Word')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-[#1F2937]">Word</button>
-      <button data-cat="Pages de garde" onclick="selectCategory('Pages de garde')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-[#1F2937]">Pages de garde</button>
-    </div>
-
-    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-    <!-- PROMOTIONS -->
-    <div id="promotions" class="mt-14">
-      <h3 class="text-xl font-bold text-[#111827] mb-4">Promotions en cours</h3>
-      <div id="promo-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- AVANTAGES & AVIS DÉMO -->
-  <section id="avantages" class="bg-white border-y border-slate-200 py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10">
-      <div>
-        <h2 class="text-2xl font-bold text-[#111827] mb-4">Avantages MStudio</h2>
-        <ul class="space-y-2.5 text-sm text-slate-700">
-          <li>• Fichiers sources modifiables (.PPTX, .XLSX, .DOCX, .PDF).</li>
-          <li>• Structure claire pensée pour l'entreprise, la comptabilité et l'université.</li>
-          <li>• Téléchargement verrouillé jusqu'à confirmation effective du paiement.</li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="text-2xl font-bold text-[#111827] mb-4">Retours (exemples de démonstration)</h2>
-        <div class="bg-[#F3F4F6] border border-slate-200 rounded-xl p-4 text-xs text-slate-600">
-          <span class="inline-block px-2 py-0.5 rounded bg-[#111827] text-white font-semibold mb-2">Démonstration</span>
-          <p>Aucun avis client réel n'est publié tant que la boutique n'a pas enregistré de commandes vérifiées.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWSLETTER & LÉGAL (UE / BELGIQUE) -->
-  <section id="legal" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-10">
-    <div class="bg-[#111827] text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div>
-        <h3 class="text-lg font-bold">Newsletter MStudio</h3>
-        <p class="text-xs text-slate-300 mt-1">Recevez les nouveaux modèles et offres promotionnelles.</p>
-      </div>
-      <form onsubmit="event.preventDefault(); alert('Inscription enregistrée (démo).');" class="flex gap-2 w-full md:w-auto">
-        <input type="email" required placeholder="votre@email.be" class="bg-white/10 border border-white/20 rounded-lg px-3.5 py-2 text-xs text-white flex-1 md:w-60">
-        <button class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#2563EB] hover:bg-blue-500">S'inscrire</button>
-      </form>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-      <details class="bg-white p-4 rounded-xl border border-slate-200" open>
-        <summary class="font-bold text-[#111827] cursor-pointer">Mentions légales</summary>
-        <p class="text-slate-600 mt-2">MStudio — Déploiement web : m-studio-fawn.vercel.app. Compléter numéro BCE/entreprise et adresse en Belgique avant mise en vente.</p>
-      </details>
-      <details class="bg-white p-4 rounded-xl border border-slate-200">
-        <summary class="font-bold text-[#111827] cursor-pointer">CGV &amp; TVA UE/Belgique</summary>
-        <p class="text-slate-600 mt-2">Ventes B2C/B2B soumises au droit belge et européen (TVA numérique selon statut assujetti et pays de l'acheteur).</p>
-      </details>
-      <details class="bg-white p-4 rounded-xl border border-slate-200">
-        <summary class="font-bold text-[#111827] cursor-pointer">Remboursement numérique</summary>
-        <p class="text-slate-600 mt-2">L'accès immédiat au téléchargement de contenu numérique non fourni sur support matériel peut limiter le droit de rétractation après accord exprès (directive UE).</p>
-      </details>
-      <details class="bg-white p-4 rounded-xl border border-slate-200">
-        <summary class="font-bold text-[#111827] cursor-pointer">Confidentialité &amp; Contact</summary>
-        <p class="text-slate-600 mt-2">Authentification Firebase Auth ; données strictement nécessaires au compte et à la facturation. Support : contact@mstudio.example.</p>
-      </details>
-    </div>
-  </section>
-
-  <footer class="mt-auto bg-[#111827] text-slate-400 text-xs py-6 px-4 sm:px-6 text-center">
-    MStudio — Des modèles professionnels pour chaque idée. · Données de démonstration tant que non remplacées en production.
-  </footer>
-
-  <!-- MODAL PRODUIT + APERÇUS + SIMILAIRES -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('product-modal')">
-    <div class="bg-white text-[#1F2937] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
-      <div class="flex justify-between items-start gap-4 mb-4">
-        <div>
-          <span id="pm-demo" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700"></span>
-          <h3 id="pm-title" class="text-xl font-bold text-[#111827] mt-1"></h3>
-        </div>
-        <button onclick="closeModal('product-modal')" class="text-slate-500 hover:text-black">✕</button>
-      </div>
-      <div id="pm-gallery" class="grid grid-cols-1 gap-3 mb-4"></div>
-      <div class="flex flex-wrap gap-2 text-xs mb-3">
-        <span id="pm-cat" class="px-2.5 py-1 rounded bg-[#F3F4F6] font-medium"></span>
-        <span id="pm-format" class="px-2.5 py-1 rounded bg-blue-50 text-[#2563EB] font-semibold"></span>
-        <span id="pm-compat" class="px-2.5 py-1 rounded bg-[#F3F4F6]"></span>
-        <span id="pm-custom" class="px-2.5 py-1 rounded bg-[#F3F4F6]"></span>
-      </div>
-      <p id="pm-desc" class="text-sm text-slate-600 mb-4"></p>
-      <div class="flex items-center justify-between border-t border-slate-200 pt-4 mb-5">
-        <div id="pm-price" class="text-2xl font-extrabold text-[#111827]"></div>
-        <div class="flex gap-2">
-          <button id="pm-add-cart" class="px-4 py-2.5 rounded-lg text-xs font-semibold border border-[#111827]">Ajouter au panier</button>
-          <button id="pm-buy-now" class="px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white">Acheter maintenant</button>
-        </div>
-      </div>
-      <div>
-        <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Produits similaires</h4>
-        <div id="pm-similar" class="grid sm:grid-cols-2 gap-3"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PANIER & PAIEMENT -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('cart-modal')">
-    <div class="bg-white text-[#1F2937] rounded-2xl max-w-lg w-full p-6">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-bold text-[#111827]">Panier &amp; Commande</h3>
-        <button onclick="closeModal('cart-modal')" class="text-slate-500">✕</button>
-      </div>
-      <div id="cart-items" class="space-y-2.5 max-h-60 overflow-y-auto mb-4 text-xs"></div>
-      <div class="flex justify-between font-bold text-base border-t pt-3 mb-4">
-        <span>Total</span>
-        <span id="cart-total">0,00 €</span>
-      </div>
-      <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
-        Sécurité téléchargement : aucun lien fichier n'est débloqué sans confirmation webhook/serveur du paiement.
-      </p>
-      <button onclick="submitCheckout()" class="w-full py-2.5 rounded-lg text-sm font-semibold bg-[#2563EB] text-white hover:bg-blue-500">
-        Valider la commande (requiert compte)
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL COMPTE CLIENT -->
-  <div id="account-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('account-modal')">
-    <div class="bg-white text-[#1F2937] rounded-2xl max-w-lg w-full p-6">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-bold text-[#111827]">Espace client MStudio</h3>
-        <button onclick="closeModal('account-modal')" class="text-slate-500">✕</button>
-      </div>
-      <div id="account-status" class="text-xs text-slate-600 mb-4">Non connecté.</div>
-      <form id="client-auth-form" class="space-y-2.5 mb-4">
-        <input id="client-email" type="email" required placeholder="E-mail" class="w-full border rounded-lg px-3 py-2 text-xs">
-        <input id="client-password" type="password" required placeholder="Mot de passe" class="w-full border rounded-lg px-3 py-2 text-xs">
-        <div class="flex gap-2">
-          <button type="submit" class="flex-1 py-2 rounded-lg text-xs font-semibold bg-[#111827] text-white">Connexion</button>
-          <button type="button" onclick="registerClient()" class="flex-1 py-2 rounded-lg text-xs font-semibold border border-[#111827]">Créer un compte</button>
-        </div>
-      </form>
-      <button id="client-logout" onclick="logoutAuth()" class="hidden text-xs text-red-600 mb-4">Déconnexion</button>
-      <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Historique &amp; Factures</h4>
-      <div id="orders-list" class="space-y-2 text-xs text-slate-600">Aucune commande enregistrée.</div>
-    </div>
-  </div>
-
-  <!-- MODAL ADMIN (FIREBASE AUTH) -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-modal')">
-    <div class="bg-[#111827] text-white border border-white/15 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
-      <div class="flex justify-between items-center pb-3 mb-5 border-b border-white/10">
-        <div>
-          <h3 class="font-bold">Administration MStudio</h3>
-          <p id="admin-status" class="text-xs text-slate-400">Connexion requise</p>
-        </div>
-        <div class="flex gap-2">
-          <button id="admin-logout" onclick="logoutAuth()" class="hidden px-3 py-1 rounded text-xs border border-white/20">Déconnexion</button>
-          <button onclick="closeModal('admin-modal')" class="text-slate-400">✕</button>
-        </div>
-      </div>
-
-      <form id="admin-login-form" class="space-y-3 mb-6">
-        <input id="admin-email" type="email" required placeholder="E-mail admin" class="w-full bg-white/10 border border-white/15 rounded-lg px-3 py-2 text-sm">
-        <input id="admin-password" type="password" required placeholder="Mot de passe" class="w-full bg-white/10 border border-white/15 rounded-lg px-3 py-2 text-sm">
-        <button class="w-full py-2.5 rounded-lg text-sm font-semibold bg-[#2563EB]">Se connecter</button>
-      </form>
-
-      <form id="product-form" class="hidden space-y-3 mb-6 bg-white/5 p-4 rounded-xl border border-white/10">
-        <input type="hidden" id="edit-id">
-        <div class="grid sm:grid-cols-2 gap-3">
-          <input id="p-title" required placeholder="Nom du produit *" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-          <select id="p-category" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-            <option>PowerPoint</option>
-            <option>Excel</option>
-            <option>Word</option>
-            <option>Pages de garde</option>
-          </select>
-        </div>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <input id="p-price" type="number" step="0.01" required placeholder="Prix (€) *" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-          <input id="p-promo" type="number" step="0.01" placeholder="Prix promo (€)" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-          <select id="p-format" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-            <option>PPTX</option><option>XLSX</option><option>DOCX</option><option>PDF</option>
-          </select>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <input id="p-compat" placeholder="Logiciels (ex: Microsoft 365)" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-          <input id="p-custom" placeholder="Personnalisation (ex: 100% modifiable)" class="bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-        </div>
-        <input id="p-image" type="url" placeholder="URL image principale (https://...)" class="w-full bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-        <input id="p-previews" placeholder="URLs aperçus séparées par virgule" class="w-full bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs">
-        <textarea id="p-desc" rows="2" required placeholder="Description détaillée *" class="w-full bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-xs"></textarea>
-        <button class="w-full py-2.5 rounded-lg text-xs font-semibold bg-[#2563EB]">Enregistrer dans Firestore</button>
-      </form>
-
-      <div id="admin-list" class="hidden space-y-2 text-xs"></div>
-    </div>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
-      onSnapshot, serverTimestamp, query, where
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCsry94HlMkEJ5HQLTDVUDAdkfqugSedTs",
-      authDomain: "m-studio-d4562.firebaseapp.com",
-      projectId: "m-studio-d4562",
-      storageBucket: "m-studio-d4562.firebasestorage.app",
-      messagingSenderId: "250476046669",
-      appId: "1:250476046669:web:70726b91adc7afd037ef04",
-      measurementId: "G-ZJZ1FE9YC0"
-    };
-
-    const DEMO_PRODUCTS = [
-      { id: "demo-pptx", title: "Deck Pitch & Finance (Démo)", category: "PowerPoint", price: 19, promoPrice: 14, format: "PPTX", compatibility: "PowerPoint / Google Slides", customization: "100% modifiable", description: "Exemple de démonstration : structure prête pour levée de fonds et rapports.", image: "", previews: [], isDemo: true, popularity: 95, createdAt: { seconds: 3 } },
-      { id: "demo-xlsx", title: "Suivi Trésorerie & TVA (Démo)", category: "Excel", price: 24, promoPrice: null, format: "XLSX", compatibility: "Excel 2019+ / 365", customization: "Formules déverrouillées", description: "Exemple de démonstration : journal, calcul TVA et tableaux de bord.", image: "", previews: [], isDemo: true, popularity: 90, createdAt: { seconds: 2 } },
-      { id: "demo-docx", title: "Dossier Candidature & Rapport (Démo)", category: "Word", price: 12, promoPrice: 9, format: "DOCX", compatibility: "Microsoft Word", customization: "Styles éditables", description: "Exemple de démonstration : mise en page CV, lettre et rapport.", image: "", previews: [], isDemo: true, popularity: 80, createdAt: { seconds: 1 } }
-    ];
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-
-    let firestoreProducts = [];
-    let currentCategory = "Tous";
-    let cart = JSON.parse(localStorage.getItem("mstudio_cart") || "[]");
-    let unsubOrders = null;
-
-    const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const fmtEur = n => `${Number(n || 0).toFixed(2).replace(".", ",")} €`;
-    const cleanUrl = (u = "") => {
-      const t = u.trim();
-      const d = t.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-      return d ? `https://drive.google.com/uc?export=view&id=${d[1]}` : t;
-    };
-
-    const getCatalog = () => firestoreProducts.length ? firestoreProducts : DEMO_PRODUCTS;
-
-    function productMedia(p) {
-      const src = cleanUrl(p.image);
-      const badge = p.isDemo ? "Démo" : (p.promoPrice ? "Promo" : p.format || "Modèle");
-      if (!src) {
-        return `<div class="aspect-[16/10] bg-[#111827] text-white flex flex-col justify-between p-4 relative">
-          <span class="self-start text-[10px] font-semibold px-2 py-0.5 rounded bg-[#2563EB]">${esc(badge)}</span>
-          <div><div class="text-[10px] uppercase tracking-wider text-slate-400">${esc(p.category)}</div><div class="font-bold text-lg">${esc(p.format || "Fichier")}</div></div>
-        </div>`;
-      }
-      return `<div class="aspect-[16/10] bg-[#111827] relative overflow-hidden">
-        <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold px-2 py-0.5 rounded bg-[#111827]/90 text-white border border-white/15">${esc(badge)}</span>
-        <img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'w-full h-full flex items-center justify-center text-xs text-slate-300',textContent:'Aperçu indisponible'}))">
-      </div>`;
-    }
-
-    window.syncSearch = v => { document.getElementById("search-input").value = v; renderCatalog(); };
-    window.selectCategory = cat => {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => {
-        const active = b.dataset.cat === cat;
-        b.className = active
-          ? "cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-white"
-          : "cat-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-[#1F2937]";
-      });
-      renderCatalog();
-    };
-
-    window.renderCatalog = function () {
-      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
-      const maxP = parseFloat(document.getElementById("max-price").value);
-      const sort = document.getElementById("sort-select").value;
-      const effPrice = p => (p.promoPrice && Number(p.promoPrice) > 0 ? Number(p.promoPrice) : Number(p.price || 0));
-
-      let list = getCatalog().filter(p => {
-        const okCat = currentCategory === "Tous" || p.category === currentCategory;
-        const okQ = !q || `${p.title} ${p.category} ${p.description} ${p.compatibility}`.toLowerCase().includes(q);
-        const okP = Number.isNaN(maxP) || effPrice(p) <= maxP;
-        return okCat && okQ && okP;
-      });
-
-      if (sort === "price-asc") list.sort((a,b) => effPrice(a) - effPrice(b));
-      else if (sort === "price-desc") list.sort((a,b) => effPrice(b) - effPrice(a));
-      else if (sort === "newest") list.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
-      else list.sort((a,b) => (b.popularity||0) - (a.popularity||0));
-
-      document.getElementById("products-grid").innerHTML = list.map(p => {
-        const hasPromo = p.promoPrice && Number(p.promoPrice) > 0 && Number(p.promoPrice) < Number(p.price);
-        return `<article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-lift">
-          <div onclick="openProduct('${esc(p.id)}')" class="cursor-pointer">
-            ${productMedia(p)}
-            <div class="p-4">
-              <div class="text-[11px] text-slate-500 flex justify-between"><span>${esc(p.category)}</span><span>${esc(p.format || "")}</span></div>
-              <h3 class="font-bold text-[#111827] mt-1">${esc(p.title)}</h3>
-              <p class="text-xs text-slate-600 line-clamp-2 mt-1">${esc(p.description)}</p>
-            </div>
-          </div>
-          <div class="mt-auto px-4 pb-4 flex items-center justify-between gap-2">
-            <div>
-              ${hasPromo ? `<span class="text-xs line-through text-slate-400 mr-1">${fmtEur(p.price)}</span><span class="font-bold text-[#2563EB]">${fmtEur(p.promoPrice)}</span>` : `<span class="font-bold text-[#111827]">${fmtEur(p.price)}</span>`}
-            </div>
-            <button onclick="addToCart('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-white hover:bg-[#2563EB]">Panier</button>
-          </div>
-        </article>`;
-      }).join("");
-
-      const promos = getCatalog().filter(p => p.promoPrice && Number(p.promoPrice) > 0);
-      document.getElementById("promo-grid").innerHTML = promos.length ? promos.map(p => `
-        <div onclick="openProduct('${esc(p.id)}')" class="bg-white rounded-xl border border-blue-200 p-4 cursor-pointer flex justify-between items-center">
-          <div><div class="text-xs text-[#2563EB] font-semibold">${esc(p.category)}</div><div class="font-bold text-sm">${esc(p.title)}</div></div>
-          <div class="text-sm font-extrabold text-[#111827]">${fmtEur(p.promoPrice)}</div>
-        </div>`).join("") : `<p class="text-xs text-slate-500">Aucune promotion active.</p>`;
-    };
-
-    window.openProduct = function (id) {
-      const p = getCatalog().find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("pm-demo").textContent = p.isDemo ? "Démonstration" : "Catalogue";
-      document.getElementById("pm-title").textContent = p.title;
-      document.getElementById("pm-cat").textContent = p.category;
-      document.getElementById("pm-format").textContent = `Format : ${p.format || "Source"}`;
-      document.getElementById("pm-compat").textContent = p.compatibility || "Suite bureautique";
-      document.getElementById("pm-custom").textContent = p.customization || "Modifiable";
-      document.getElementById("pm-desc").textContent = p.description;
-      document.getElementById("pm-price").textContent = p.promoPrice ? fmtEur(p.promoPrice) : fmtEur(p.price);
-
-      const imgs = [p.image, ...(p.previews || [])].map(cleanUrl).filter(Boolean);
-      document.getElementById("pm-gallery").innerHTML = imgs.length
-        ? `<div class="grid sm:grid-cols-2 gap-2">${imgs.map(u => `<img src="${esc(u)}" class="w-full h-44 object-cover rounded-lg bg-slate-100" onerror="this.remove()">`).join("")}</div>`
-        : productMedia(p);
-
-      document.getElementById("pm-add-cart").onclick = () => { addToCart(p.id); closeModal("product-modal"); openCartModal(); };
-      document.getElementById("pm-buy-now").onclick = () => { cart = [{ id: p.id, qty: 1 }]; saveCart(); closeModal("product-modal"); openCartModal(); };
-
-      const sim = getCatalog().filter(x => x.category === p.category && x.id !== p.id).slice(0, 2);
-      document.getElementById("pm-similar").innerHTML = sim.map(s => `<div onclick="openProduct('${esc(s.id)}')" class="p-3 rounded-lg border cursor-pointer text-xs"><div class="font-bold">${esc(s.title)}</div><div class="text-slate-500">${fmtEur(s.promoPrice || s.price)}</div></div>`).join("") || `<p class="text-xs text-slate-400">Aucun autre modèle dans cette catégorie.</p>`;
-      document.getElementById("product-modal").classList.remove("hidden");
-    };
-
-    function saveCart() {
-      localStorage.setItem("mstudio_cart", JSON.stringify(cart));
-      document.getElementById("cart-count").textContent = cart.reduce((s, i) => s + i.qty, 0);
-    }
-
-    window.addToCart = function (id) {
-      const found = cart.find(i => i.id === id);
-      if (found) found.qty += 1; else cart.push({ id, qty: 1 });
-      saveCart();
-    };
-
-    window.openCartModal = function () {
-      const rows = cart.map(item => {
-        const p = getCatalog().find(x => x.id === item.id);
-        if (!p) return "";
-        const price = p.promoPrice && Number(p.promoPrice) > 0 ? Number(p.promoPrice) : Number(p.price || 0);
-        return `<div class="flex justify-between items-center bg-[#F3F4F6] p-2.5 rounded-lg"><div><div class="font-semibold">${esc(p.title)} × ${item.qty}</div><div class="text-slate-500">${fmtEur(price * item.qty)}</div></div><button onclick="removeCart('${esc(item.id)}')" class="text-red-600">Retirer</button></div>`;
-      }).join("");
-      const total = cart.reduce((sum, item) => {
-        const p = getCatalog().find(x => x.id === item.id);
-        if (!p) return sum;
-        return sum + (p.promoPrice && Number(p.promoPrice) > 0 ? Number(p.promoPrice) : Number(p.price || 0)) * item.qty;
-      }, 0);
-      document.getElementById("cart-items").innerHTML = rows || `<p class="text-slate-500">Votre panier est vide.</p>`;
-      document.getElementById("cart-total").textContent = fmtEur(total);
-      document.getElementById("cart-modal").classList.remove("hidden");
-    };
-    window.removeCart = id => { cart = cart.filter(i => i.id !== id); saveCart(); openCartModal(); };
-
-    window.submitCheckout = async function () {
-      if (!auth.currentUser) { closeModal("cart-modal"); openAccountModal(); return alert("Connectez-vous pour enregistrer la commande."); }
-      if (!cart.length) return;
-      const items = cart.map(i => {
-        const p = getCatalog().find(x => x.id === i.id);
-        return { productId: i.id, title: p?.title || "Modèle", qty: i.qty, price: Number(p?.promoPrice || p?.price || 0) };
-      });
-      const total = items.reduce((s, x) => s + x.price * x.qty, 0);
-      // Statut "pending_payment" : le téléchargement reste verrouillé jusqu'à confirmation webhook serveur
-      await addDoc(collection(db, "orders"), { userId: auth.currentUser.uid, email: auth.currentUser.email, items, total, status: "pending_payment", createdAt: serverTimestamp() });
-      cart = []; saveCart(); closeModal("cart-modal"); openAccountModal();
-      alert("Commande créée en attente de confirmation de paiement. Aucun téléchargement n'est débloqué avant validation.");
-    };
-
-    window.openAccountModal = () => document.getElementById("account-modal").classList.remove("hidden");
-    window.openAdminModal = () => document.getElementById("admin-modal").classList.remove("hidden");
-    window.closeModal = id => document.getElementById(id).classList.add("hidden");
-    window.logoutAuth = () => signOut(auth);
-
-    document.getElementById("client-auth-form").addEventListener("submit", async e => {
-      e.preventDefault();
-      try { await signInWithEmailAndPassword(auth, document.getElementById("client-email").value.trim(), document.getElementById("client-password").value); }
-      catch { alert("Connexion impossible."); }
-    });
-    window.registerClient = async () => {
-      try { await createUserWithEmailAndPassword(auth, document.getElementById("client-email").value.trim(), document.getElementById("client-password").value); }
-      catch (err) { alert(err.message); }
-    };
-
-    document.getElementById("admin-login-form").addEventListener("submit", async e => {
-      e.preventDefault();
-      try { await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-password").value); }
-      catch { alert("Accès admin refusé."); }
-    });
-
-    document.getElementById("product-form").addEventListener("submit", async e => {
-      e.preventDefault();
-      if (!auth.currentUser) return alert("Connexion admin requise.");
-      const id = document.getElementById("edit-id").value;
-      const payload = {
-        title: document.getElementById("p-title").value.trim(),
-        category: document.getElementById("p-category").value,
-        price: Number(document.getElementById("p-price").value),
-        promoPrice: document.getElementById("p-promo").value ? Number(document.getElementById("p-promo").value) : null,
-        format: document.getElementById("p-format").value,
-        compatibility: document.getElementById("p-compat").value.trim(),
-        customization: document.getElementById("p-custom").value.trim(),
-        image: cleanUrl(document.getElementById("p-image").value),
-        previews: document.getElementById("p-previews").value.split(",").map(s => cleanUrl(s)).filter(Boolean),
-        description: document.getElementById("p-desc").value.trim(),
-        isDemo: false,
-        popularity: 50
-      };
-      if (id) await updateDoc(doc(db, "products", id), payload);
-      else await addDoc(collection(db, "products"), { ...payload, createdAt: serverTimestamp() });
-      e.target.reset(); document.getElementById("edit-id").value = "";
-    });
-
-    window.editProd = id => {
-      const p = firestoreProducts.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("edit-id").value = p.id;
-      document.getElementById("p-title").value = p.title;
-      document.getElementById("p-category").value = p.category;
-      document.getElementById("p-price").value = p.price;
-      document.getElementById("p-promo").value = p.promoPrice || "";
-      document.getElementById("p-format").value = p.format || "PPTX";
-      document.getElementById("p-compat").value = p.compatibility || "";
-      document.getElementById("p-custom").value = p.customization || "";
-      document.getElementById("p-image").value = p.image || "";
-      document.getElementById("p-previews").value = (p.previews || []).join(", ");
-      document.getElementById("p-desc").value = p.description || "";
-    };
-    window.delProd = async id => { if (auth.currentUser && confirm("Supprimer ce produit ?")) await deleteDoc(doc(db, "products", id)); };
-
-    onAuthStateChanged(auth, user => {
-      const logged = Boolean(user);
-      document.getElementById("account-status").textContent = logged ? `Connecté : ${user.email}` : "Non connecté.";
-      document.getElementById("client-auth-form").classList.toggle("hidden", logged);
-      document.getElementById("client-logout").classList.toggle("hidden", !logged);
-      document.getElementById("admin-status").textContent = logged ? `Session active : ${user.email}` : "Connexion requise";
-      document.getElementById("admin-login-form").classList.toggle("hidden", logged);
-      document.getElementById("product-form").classList.toggle("hidden", !logged);
-      document.getElementById("admin-list").classList.toggle("hidden", !logged);
-
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (logged) {
-        unsubOrders = onSnapshot(query(collection(db, "orders"), where("userId", "==", user.uid)), snap => {
-          const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          document.getElementById("orders-list").innerHTML = orders.length ? orders.map(o => {
-            const paid = o.status === "paid_confirmed";
-            return `<div class="p-3 rounded-lg bg-[#F3F4F6] border">
-              <div class="flex justify-between font-semibold"><span>Facture #${esc(o.id.slice(0,8))}</span><span>${fmtEur(o.total)}</span></div>
-              <div class="text-slate-600 mt-1">Statut : ${esc(o.status)}</div>
-              <div class="mt-2">${paid ? `<span class="text-emerald-700 font-semibold">Paiement confirmé — lien signé requis côté serveur</span>` : `<span class="text-amber-700">Téléchargement bloqué tant que le paiement n'est pas confirmé.</span>`}</div>
-            </div>`;
-          }).join("") : "Aucune commande enregistrée.";
-        });
-      }
-    });
-
-    onSnapshot(collection(db, "products"), snap => {
-      firestoreProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      document.getElementById("sync-status").textContent = firestoreProducts.length ? "Catalogue Firestore synchronisé." : "Mode démonstration actif (ajoutez vos produits via Admin).";
-      document.getElementById("admin-list").innerHTML = firestoreProducts.map(p => `<div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg"><span>${esc(p.title)} (${fmtEur(p.price)})</span><div class="flex gap-2"><button onclick="editProd('${esc(p.id)}')" class="px-2 py-1 rounded bg-white/10">Modifier</button><button onclick="delProd('${esc(p.id)}')" class="px-2 py-1 rounded bg-red-600/30">Supprimer</button></div></div>`).join("");
-      renderCatalog();
-    }, () => {
-      document.getElementById("sync-status").textContent = "Affichage démonstration (vérifiez règles Firestore).";
-      renderCatalog();
-    });
-
-    saveCart();
-    renderCatalog();
-  </script>
-</body>
-</html>
+            <span class="font-semibold text
